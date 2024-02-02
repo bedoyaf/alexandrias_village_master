@@ -18,7 +18,7 @@ public:
 			std::vector<char> temp;
 			for (int j = 0;j < gameWidth;++j)
 			{
-				temp.push_back('*');
+				temp.push_back(emptyTile);
 			}
 			visualMap.push_back(temp);
 		}

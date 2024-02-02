@@ -50,41 +50,41 @@ public:
 			int xy = generate_random_number_in_interval(0, 1);
 			if (xy == 0)
 			{
-				int choose = generate_random_number_in_interval(0, 1);
-				int add;
-				if (choose == 1)
+				int add = generate_random_number_in_interval(-1, 1);
+				//int add;
+				/*if (choose == 1)
 				{
 					add = -1;
 				}
 				else {
 					add = 1;
-				}
+				}*/
 				std::tuple<int, int> newloc = std::make_tuple(get<0>(location) + add, get<1>(location));
 				if (get<0>(newloc) >= 0 && get<0>(newloc) < gameHeight)
 				{
-					
+					map.rewrite_RemoveChar(get<0>(location), get<1>(location));
 					map.rewrite_AddChar(get<0>(newloc), get<1>(newloc), villagerChar);
-					map.rewrite_RemoveChar(get<0>(location) , get<1>(location));
+					
 					location = newloc;
 				}
 			}
 			else
 			{
-				int choose = generate_random_number_in_interval(0, 1);
-				int add;
-				if (choose == 1)
+				int add = generate_random_number_in_interval(-1, 1);
+			//	int add;
+				/*if (choose == 1)
 				{
 					add = -1;
 				}
 				else {
 					add = 1;
-				}
+				}*/
 				std::tuple<int, int> newloc = std::make_tuple(get<0>(location), get<1>(location) + add);
 				if (get<1>(newloc) >= 0 && get<1>(newloc) < gameWidth)
 				{
-					
+					map.rewrite_RemoveChar(get<0>(location), get<1>(location));
 					map.rewrite_AddChar(get<0>(newloc), get<1>(newloc), villagerChar);
-					map.rewrite_RemoveChar(get<0>(location), get<1>(location) );
+					
 					location = newloc;
 				}
 			}
