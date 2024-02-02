@@ -22,7 +22,7 @@ cd build
 cmake ..
 ```
 # Open the created solution in Visual Studio and run the program.
-#Controls
+##Controls
 ```sh
 'R' key spawns villagers
 'X' key makes all of them do theyr task.
