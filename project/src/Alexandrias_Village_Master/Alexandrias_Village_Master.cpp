@@ -10,7 +10,8 @@
 #include "villagers.h";
 #include <conio.h>
 #include <chrono>
-#include<time.h>
+#include <time.h>
+
 
 void clearScreen() {
 #ifdef _WIN32
@@ -30,10 +31,10 @@ int main()
     map.generateMap();
 
     bool paused = true;
-    // Set the desired interval
+
     const auto interval = std::chrono::seconds(3);
 
-    // Get the initial time point
+
     auto lastExecutionTime = std::chrono::high_resolution_clock::now();
     auto currentTime = std::chrono::high_resolution_clock::now();
     auto elapsed = duration_cast<std::chrono::seconds>(currentTime - lastExecutionTime);
@@ -50,7 +51,6 @@ int main()
             elapsed = duration_cast<std::chrono::seconds>(currentTime - lastExecutionTime);
         }
         
-
         if (_kbhit()) {
             char key = _getch();
             if (key == 'R' || key == 'r') {
@@ -73,7 +73,7 @@ int main()
 
         map.printMap();
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
         LockWindowUpdate(NULL);
 
     }
