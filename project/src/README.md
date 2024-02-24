@@ -13,7 +13,7 @@ git clone https://gitlab.mff.cuni.cz/teaching/nprg041/2023-24/skoda/bedoyaf.git
 ```
 # Open the repository, go to the src, create a build directory, and navigate to it.
 ```sh
-cd bedoyaf/projects/src/Alexandria_Village_Master
+cd bedoyaf\project\src\Alexandrias_Village_Master
 mkdir build
 cd build
 ```
@@ -22,10 +22,12 @@ cd build
 cmake ..
 ```
 # Open the created solution in Visual Studio and run the program.
-
+```sh
+There right click the Alexandrias_Village_Master and click Set as Startup Project, then you can run it.
+```
 # Controls
 ```sh
-'R' key spawns villagers
+'R' key spawns villagers, they appear as R on the map
 'X' key makes all of them do theyr task.
 'SPACE' key unpauses the game so every 3 second all of them do theyr task.
 ```
