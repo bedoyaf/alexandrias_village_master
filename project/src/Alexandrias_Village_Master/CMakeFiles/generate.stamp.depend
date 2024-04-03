@@ -1,0 +1,34 @@
+# CMake generation dependency list for this directory.
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeCInformation.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeCXXInformation.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeDependentOption.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeGenericSystem.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeRCInformation.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Compiler/MSVC-C.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Compiler/MSVC-CXX.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Compiler/MSVC.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Platform/Windows-Initialize.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Platform/Windows-MSVC-C.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Platform/Windows-MSVC-CXX.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Platform/Windows-MSVC.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Platform/Windows.cmake
+C:/Program Files/CMake/share/cmake-3.28/Modules/Platform/WindowsPaths.cmake
+E:/Matfyz repozitáře/bedoyaf/project/src/Alexandrias_Village_Master/CMakeFiles/3.28.2/CMakeCCompiler.cmake
+E:/Matfyz repozitáře/bedoyaf/project/src/Alexandrias_Village_Master/CMakeFiles/3.28.2/CMakeCXXCompiler.cmake
+E:/Matfyz repozitáře/bedoyaf/project/src/Alexandrias_Village_Master/CMakeFiles/3.28.2/CMakeRCCompiler.cmake
+E:/Matfyz repozitáře/bedoyaf/project/src/Alexandrias_Village_Master/CMakeFiles/3.28.2/CMakeSystem.cmake
+E:/Matfyz repozitáře/bedoyaf/project/src/Alexandrias_Village_Master/CMakeLists.txt
+E:/stahovani/vcpkg/installed/x64-windows/share/sfml/SFMLConfig.cmake
+E:/stahovani/vcpkg/installed/x64-windows/share/sfml/SFMLConfigDependencies.cmake
+E:/stahovani/vcpkg/installed/x64-windows/share/sfml/SFMLConfigVersion.cmake
+E:/stahovani/vcpkg/installed/x64-windows/share/sfml/SFMLSharedTargets-debug.cmake
+E:/stahovani/vcpkg/installed/x64-windows/share/sfml/SFMLSharedTargets-release.cmake
+E:/stahovani/vcpkg/installed/x64-windows/share/sfml/SFMLSharedTargets.cmake
+E:/stahovani/vcpkg/scripts/buildsystems/vcpkg.cmake

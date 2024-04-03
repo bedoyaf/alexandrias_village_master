@@ -18,8 +18,10 @@ set(SOURCES
     "map_generator.cpp"
     "constants.h"
     "villagers.h"
+    "map_generator.h"
     # Add more source files if needed
 )
+find_package(SFML 2.5 COMPONENTS graphics REQUIRED)
 
 # Create the executable
 add_executable(Alexandrias_Village_Master ${SOURCES})

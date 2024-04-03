@@ -3,9 +3,15 @@
 
 #ifndef Const
 #define Const
-const int gameWidth = 70;
-const int gameHeight = 20;
+const int gameWidth = 60;
+const int gameHeight = 30;
+const int screenWidth = gameWidth+5;
+const int screenHeight = gameHeight+5;
 const char villagerChar = 'R';
 const char emptyTile = '.';
-enum Actions{ Idle};
+const char millTile = 'M';
+const char destroyTile = 'D';
+enum Action{ Idle, FindWorkplace,Work};
+enum Job { Unemployed, Baker };
+enum BuildingType { Mill, Destroy };
 #endif

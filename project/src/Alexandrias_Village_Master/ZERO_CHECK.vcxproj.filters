@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\Matfyz repozitáře\bedoyaf\project\src\Alexandrias_Village_Master\CMakeFiles\6b975ee73c139afdf430b6fca4bc2ef8\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{B0167159-CAD0-391E-BDA2-0CAAE2E497D7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
