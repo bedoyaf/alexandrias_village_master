@@ -6,12 +6,12 @@
 #include "map_generator.h"
 #include "constants.h"
 #include "villagers.h"
-#include "villagers.h"
 
 #ifndef Structures
 #define Structures
 struct Building
 {
+	int maxcapacity = capacity;
 	int capacity = 5;
 	int working = 0;
 	//std::vector<std::shared_ptr<Villager>> workers;
@@ -19,11 +19,13 @@ struct Building
 	int x;
 	int y;
 
-	Building(Map& map, int _x, int _y, BuildingType _type)
+	Building(Map& map, int _x, int _y, BuildingType _type, TileType tile, int capacity_)
 	{
+		maxcapacity = capacity_;
+		capacity = maxcapacity;
 		x = _x;
 		y = _y;
-		map.add_structure_to_map(x, y, millTile);
+		map.add_structure_to_map(x, y, tile);
 		type = _type;
 	}
 	Villager add_worker(std::shared_ptr<Villager> worker)
@@ -34,20 +36,38 @@ struct Building
 	{
 		return working;
 	}
+	std::string ToString()
+	{
+		if (type == Mill)
+		{
+			return "Mill";
+		}
+	}
 };
 
 class Structures_Manager {
 private:
-	int aviableJobs = 0;
+	Map& map;
+	Villager_work& work;
+	Resources& resources;
+
+	int selectedBuilding;
+
+	bool selected = false;
+
+	//int aviableJobs = 0;
 	int adding_structure = false;
 	int locx;
 	int locy;
+
 	std::vector < Building> buildings;
-	char currentChar;
+
+	int currentcapacity;
+	TileType currentTile;
 	Job currentJob;
 	BuildingType currentType;
 private:
-	void find_and_delete_building(int x, int y, Map& map, Villager_work& work) //TODO
+	void find_and_delete_building(int x, int y) 
 	{
 		for (auto it = buildings.begin();it != buildings.end();++it)
 		{
@@ -55,11 +75,25 @@ private:
 			{
 				for (int i = 0;i < it->working;++i)
 				{
-					work.add_villager(map);
+					work.add_villager();
 				}
 				map.destroy_structure_on_map(x, y);
 				buildings.erase(it);
+				selected = false;
+				selectedBuilding = -1;
 				return;
+			}
+		}
+	}
+	void find_and_modify_building(int x, int y) 
+	{
+		for (auto it = buildings.begin();it != buildings.end();++it)
+		{
+			if (it->x == x && it->y == y)
+			{
+				//selectedBuilding = &(*it);
+				selected = true;
+				selectedBuilding = std::distance(buildings.begin(), it);
 			}
 		}
 	}
@@ -76,7 +110,29 @@ private:
 		return false;
 	}
 public:
-	void make_buildings_produce_resources(Resources& resources)
+	Structures_Manager(Map& map_ref, Villager_work& work_ref, Resources& resources_ref)
+		: map(map_ref), work(work_ref), resources(resources_ref) {	}
+
+	auto get_selected_building() { return buildings[selectedBuilding]; }
+	void change_capacity_of_workers_in_selected_building(int change)
+	{
+		int newcapacity = buildings[selectedBuilding].capacity+change;
+		if (newcapacity >= 0 && newcapacity <= buildings[selectedBuilding].maxcapacity)
+		{
+			if (newcapacity < buildings[selectedBuilding].working)
+			{
+					work.add_villager();
+					buildings[selectedBuilding].working--;
+			}
+			else 
+			{
+				add_check_if_villagers_can_work(buildings.begin()+selectedBuilding, currentJob, newcapacity - buildings[selectedBuilding].working, buildings[selectedBuilding].x, buildings[selectedBuilding].y);
+			}
+			buildings[selectedBuilding].capacity = newcapacity;
+		}
+	}
+	bool was_building_selected() { return selected; }
+	void make_buildings_produce_resources()
 	{
 		for (auto it = buildings.begin();it != buildings.end();++it)
 		{
@@ -86,56 +142,99 @@ public:
 			}
 		}
 	}
-	void try_adding_structure(Map& map, char symbol,Job job, Villager_work& work, BuildingType type)
+	bool is_adding_structure() { return adding_structure; }
+	void stop_adding_structure()//Todo mozna neco chybi
+	{
+		adding_structure = false;
+		map.rewrite_RemoveChar(locx, locy);
+	}
+	bool tile_is_suitable_type_for_building(int x, int y)
+	{
+		auto gamemap = map.get_VisualEmpty_map();
+		if (currentType == Farm)
+		{
+			TileType tile = gamemap[x][y];
+			if (tile == Grass)
+			{
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
+		else if (currentType == Mine)
+		{
+			if (gamemap[x][y] == Stone)
+			{
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
+		return true;
+	}
+	void try_adding_structure( TileType symbol,Job job, BuildingType type, int capacity)
 	{
 		if (!adding_structure)
 		{
+			//selectedBuilding = null;
+			if (type != Select)
+			{
+				currentJob = job;
+			}
 			currentType=type;
-			currentChar = symbol;
-			currentJob = job;
+			currentTile = symbol;
 			adding_structure = true;
+			currentcapacity = capacity;
 			locx = generate_random_number_in_interval(0, gameHeight - 1);
 			locy = generate_random_number_in_interval(0, gameWidth - 1);
-			map.add_planned_structure_to_map(locx,locy,currentChar); //predelat aby to bralo podle tlacitka
+			map.add_planned_structure_to_map(locx,locy,currentTile); //predelat aby to bralo podle tlacitka
 		}
-		else 
+		else
 		{
 			if (currentType == Destroy)
 			{
-				find_and_delete_building(locx,locy,map,work);
+				find_and_delete_building(locx, locy);
+				map.rewrite_RemoveChar(locx, locy);
+				adding_structure = false;
+			}
+			else if (currentType == Select)
+			{
+				find_and_modify_building(locx,locy);
 				map.rewrite_RemoveChar(locx, locy);
 				adding_structure = false;
 			}
 			else 
 			{
-				if (!find_if_there_is_building(locx, locy))
+				if (!find_if_there_is_building(locx, locy) && tile_is_suitable_type_for_building(locx,locy))
 				{
-					adding_structure = false;
-					Building building(map, locx, locy, currentType);
-					aviableJobs += 5;
+					Building building(map, locx, locy, currentType, currentTile,currentcapacity);
+	
 					buildings.push_back(building);
 					auto it = buildings.end() - 1;
-				    add_check_if_villagers_can_work(it,currentJob, aviableJobs, locx, locy, work);
-					map.add_structure_to_map(locx, locy, currentChar);
+				    add_check_if_villagers_can_work(it,currentJob, building.capacity-building.working, locx, locy);
+					map.add_structure_to_map(locx, locy, currentTile);
+					adding_structure = false;
 				}
 			}
 		}
 	}
-	void check_if_buildings_needs_workers(Villager_work& work)
+	void check_if_buildings_needs_workers()
 	{
 		BuildingType type;
 		for (auto it = buildings.begin();it != buildings.end();++it)
 		{
-			if (it->working <= it->capacity)
+			if (it->working < it->capacity)
 			{
 				type = it->type;
-				
-				it->working+=add_check_if_villagers_can_work(it,currentJob, it->capacity-it->working, it->x,it->y, work);
+				auto aviablejobs = it->capacity - it->working;
+				add_check_if_villagers_can_work(it, currentJob, aviablejobs, it->x, it->y);
 			}
 		}
 	}
 	
-	void move_planned_structure(Map& map, int add1,int add2)
+	void move_planned_structure( int add1,int add2)
 	{
 		if (adding_structure)
 		{
@@ -144,14 +243,14 @@ public:
 			if (newlocx >= 0 && newlocx < gameHeight && newlocy < gameWidth && newlocy >= 0)
 			{
 				map.rewrite_RemoveChar(locx, locy);
-				map.rewrite_AddChar(newlocx, newlocy, currentChar);
+				map.rewrite_AddChar(newlocx, newlocy, currentTile);
 				locx = newlocx;
 				locy = newlocy;
 			}
 		}
 	}
 
-	int add_check_if_villagers_can_work(std::vector<Building>::iterator it,Job& newjob, int aviableJobs, int workx, int worky, Villager_work& work)
+	int add_check_if_villagers_can_work(std::vector<Building>::iterator it,Job& newjob, int aviableJobs, int workx, int worky)
 	{
 		//std::cout << "hleda se prace" << aviableJobs<<std::endl;
 		int givenjobs = 0;
@@ -166,9 +265,6 @@ public:
 				villagers[i].change_Action(find);
 				villagers[i].set_work_location(workx, worky);
 				it->working++;
-				//it->workers.push_back(std::shared_ptr<Villager>(&villagers[i], [](Villager*) {}));
-				//std::cout << "nasel praci" << std::endl;
-				//it->workers[0]->sadam = 2;
 			}
 			else if (givenjobs >= aviableJobs)
 			{

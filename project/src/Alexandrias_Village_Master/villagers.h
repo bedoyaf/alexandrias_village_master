@@ -20,13 +20,9 @@ resources jdou z budov
 */
 int generate_random_number_in_interval(int min, int max)
 {
-	std::random_device rd;   // Use random device to seed the generator
-	std::mt19937 mt(rd());    // Mersenne Twister engine with a random seed
-
-	// Define a uniform distribution (e.g., for integers between 1 and 100)
+	std::random_device rd;
+	std::mt19937 mt(rd());
 	std::uniform_int_distribution<int> dist(min, max);
-
-	// Generate a random number
 	return dist(mt);
 }
 
@@ -42,55 +38,55 @@ protected:
 public:
 	Villager(Map& map) {
 		// Generate random x and y coordinates
-			int randomX = generate_random_number_in_interval(0, gameHeight-1);  // Adjust the interval as needed
-			int randomY = generate_random_number_in_interval(0, gameWidth-1);  // Adjust the interval as needed
+		int randomX = generate_random_number_in_interval(0, gameHeight - 1);  // Adjust the interval as needed
+		int randomY = generate_random_number_in_interval(0, gameWidth - 1);  // Adjust the interval as needed
 
-			// Set the random location
-			//location = std::make_tuple(randomX, randomY);
-			locx = randomX;
-			locy = randomY;
-			map.rewrite_AddChar(randomX, randomY, villagerChar);
+		// Set the random location
+		//location = std::make_tuple(randomX, randomY);
+		locx = randomX;
+		locy = randomY;
+		map.rewrite_AddChar(randomX, randomY, VillagerTile);
 
 	}
-	void take_action(Map& map,Resources& resources)
+	void take_action(Map& map, Resources& resources)
 	{
 		if (action == Idle)
 		{
-				int newlocx, newlocy;
-				//find job
-				int xy = generate_random_number_in_interval(0, 1);
-				if (xy == 0)
+			int newlocx, newlocy;
+			//find job
+			int xy = generate_random_number_in_interval(0, 1);
+			if (xy == 0)
+			{
+				int add = generate_random_number_in_interval(-1, 1);
+				//	std::tuple<int, int> newloc = std::make_tuple(locx + add, locy);
+				newlocx = locx + add;
+				newlocy = locy;
+				if (newlocx >= 0 && (newlocx) < gameHeight)
 				{
-					int add = generate_random_number_in_interval(-1, 1);
-					//	std::tuple<int, int> newloc = std::make_tuple(locx + add, locy);
-					newlocx = locx + add;
-					newlocy = locy;
-					if (newlocx >= 0 && (newlocx) < gameHeight)
-					{
-						map.rewrite_RemoveChar(locx, locy);
-						map.rewrite_AddChar(newlocx, newlocy, villagerChar);
+					map.rewrite_RemoveChar(locx, locy);
+					map.rewrite_AddChar(newlocx, newlocy, VillagerTile);
 
-						//location = newloc;
-						locx = newlocx;
-						locy = newlocy;
-					}
+					//location = newloc;
+					locx = newlocx;
+					locy = newlocy;
 				}
-				else
+			}
+			else
+			{
+				int add = generate_random_number_in_interval(-1, 1);
+				newlocx = locx;
+				newlocy = locy + add;
+				//	std::tuple<int, int> newloc = std::make_tuple(get<0>(location), get<1>(location) + add);
+				if (newlocy >= 0 && newlocy < gameWidth)
 				{
-					int add = generate_random_number_in_interval(-1, 1);
-					newlocx = locx;
-					newlocy = locy + add;
-					//	std::tuple<int, int> newloc = std::make_tuple(get<0>(location), get<1>(location) + add);
-					if (newlocy >= 0 && newlocy < gameWidth)
-					{
-						map.rewrite_RemoveChar(locx, locy);
-						map.rewrite_AddChar(newlocx, newlocy, villagerChar);
+					map.rewrite_RemoveChar(locx, locy);
+					map.rewrite_AddChar(newlocx, newlocy, VillagerTile);
 
-						locx = newlocx;
-						locy = newlocy;
-					}
+					locx = newlocx;
+					locy = newlocy;
 				}
-			
+			}
+
 
 		}
 		else if (action == FindWorkplace)
@@ -113,27 +109,28 @@ public:
 			{
 				newlocy--;
 			}
-			else if(locy==worky && locx == workx)
+			else if (locy == worky && locx == workx)
 			{
 				action = Work;
 			}
 			if (newlocx != workx || newlocy != worky)
 			{
 				map.rewrite_RemoveChar(locx, locy);
-				map.rewrite_AddChar(newlocx, newlocy, villagerChar);
+				map.rewrite_AddChar(newlocx, newlocy, VillagerTile);
 			}
 			if (newlocx == workx && newlocy == worky)
 			{
 				map.rewrite_RemoveChar(locx, locy);
-				
+				action = Work;
+				//std::cout << "remove" << std::endl;
 			}
 			locx = newlocx;
 			locy = newlocy;
-			
+
 		}
 		else if (action == Work)
 		{
-			if (job == Baker)
+			if (job == Miller)
 			{
 				resources.add_food(1);
 			}
@@ -145,7 +142,7 @@ public:
 	}
 	void change_Action(Action& newaction)
 	{
-		action=newaction;
+		action = newaction;
 	}
 	bool check_if_job_checks_out(Job& job2)
 	{
@@ -155,7 +152,7 @@ public:
 		}
 		return false;
 	}
-	void set_work_location(int x, int y) 
+	void set_work_location(int x, int y)
 	{
 		workx = x;
 		worky = y;
@@ -169,49 +166,51 @@ public:
 class Villager_work
 {
 private:
+	Map& map;
+	Resources& resources;
 	std::vector<Villager> villagers;
+	std::vector<size_t> indexes_to_erase;
 public:
-	void villagers_action(Map& map,Resources& resources)
+	Villager_work(Map& map_, Resources& resources_) :map(map_), resources(resources_) {}
+	void villagers_action()
 	{
-		std::vector<std::vector<Villager>::iterator> iterators_to_erase;
-		for (auto it=villagers.begin();it!=villagers.end();++it)
+		for (auto it = villagers.begin();it != villagers.end();++it)
 		{
-			it->take_action(map,resources);
+			it->take_action(map, resources);
 			if (it->get_action() == Work)
 			{
-				iterators_to_erase.push_back(it);
+				size_t index = std::distance(villagers.begin(), it);
+				Action newaction = WaitForDeletion;
+				it->change_Action(newaction);
+				indexes_to_erase.push_back(index);
+				std::sort(indexes_to_erase.begin(), indexes_to_erase.end(), std::greater<int>());
 			}
 		}
-		for (auto it = iterators_to_erase.begin(); it != iterators_to_erase.end(); ++it) {
-			villagers.erase(*it);
+		if (!Are_Villagers_FindingWorkPlace())
+		{
+			for (auto it = indexes_to_erase.begin(); it != indexes_to_erase.end(); ++it) {
+				auto it2 = villagers.begin() + *it;
+				villagers.erase(it2);
+			}
+			indexes_to_erase.clear();
 		}
 	}
-	void add_villager(Map& map)
+	bool Are_Villagers_FindingWorkPlace()
+	{
+		for (auto it = villagers.begin();it != villagers.end();++it)
+		{
+			if ((it->get_action() == FindWorkplace))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	void add_villager()
 	{
 		villagers.push_back(map);
 	}
-	/*int add_check_if_villagers_can_work(Job& newjob, int aviableJobs, int workx, int worky)
-	{
-		//std::cout << "hleda se prace" << aviableJobs<<std::endl;
-		int givenjobs = 0;
-		for (int i = 0;i < villagers.size(); ++i)
-		{
-			if (!villagers[i].check_if_job_checks_out(newjob) && givenjobs<aviableJobs )
-			{
-				givenjobs++;
-				villagers[i].give_job(newjob);
-				Action find = FindWorkplace;
-				villagers[i].change_Action(find);
-				villagers[i].set_work_location(workx, worky);
-				//std::cout << "nasel praci" << std::endl;
-			}
-			else if(givenjobs>=aviableJobs)
-			{
-				break;
-			}
-		}
-		return givenjobs;
-	}*/
+
 	std::vector<Villager> get_villagers()
 	{
 		return villagers;
