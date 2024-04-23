@@ -17,36 +17,62 @@ private:
 	Resources& resources;
 	Map& mapManager;
 	Structures_Manager& structures;
+	sf::RenderWindow& window;
+	sf::View& view;
+
 
 	int tileSize;
 	sf::Texture VillagerTexture;
-	sf::Texture GrassTexture;
+	sf::Texture GrassSpringTexture;
+	sf::Texture GrassSummerTexture;
+	sf::Texture GrassWinterTexture;
+	sf::Texture GrassAutumnTexture;
 	sf::Texture StoneTexture;
-	sf::Texture TreeTexture;
+	sf::Texture TreeSpringTexture;
+	sf::Texture TreeSummerTexture;
+	sf::Texture TreeWinterTexture;
+	sf::Texture TreeAutumnTexture;
 	sf::Texture ControlsMenuTexture;
 	sf::Texture ResourcesMenuTexture;
 	sf::Texture MineTexture;
-	sf::Texture FarmTexture;
+	sf::Texture FarmSpringTexture;
+	sf::Texture FarmSummerTexture;
+	sf::Texture FarmAutumnTexture;
+	sf::Texture FarmWinterTexture;
 	sf::Texture MillTexture;
 	sf::Texture DestroyTexture;
+	sf::Texture LumberjackTexture;
 	sf::Text FoodText;
 	sf::Text WoodText;
 	sf::Text StoneText;
+	sf::Text WheatText;
 	sf::Font font;
 	sf::Text SelectedBuilding;
 	sf::Text SelectedBuilding_number_of_workers;
 
 public:
-	Screen(int _tilesize, Map& map_, Resources& resources_, Structures_Manager& structures_):tileSize(_tilesize), mapManager(map_), resources(resources_), structures(structures_)
+	Screen(int _tilesize, Map& map_, Resources& resources_, Structures_Manager& structures_, sf::RenderWindow& window_, sf::View& view_): window(window_), view(view_), tileSize(_tilesize), mapManager(map_), resources(resources_), structures(structures_)
 	{
 		//textures
 		if (!VillagerTexture.loadFromFile("textures/villager.png")) {
 		}
-		if (!GrassTexture.loadFromFile("textures/Grass.png")) {
+		if (!GrassSpringTexture.loadFromFile("textures/GrassSpring.png")) {
+		}
+		if (!GrassSummerTexture.loadFromFile("textures/GrassSummer.png")) {
+		}
+		if (!GrassAutumnTexture.loadFromFile("textures/GrassAutumn.png")) {
+		}
+		if (!GrassWinterTexture.loadFromFile("textures/GrassWinter.png")) {
 		}
 		if (!StoneTexture.loadFromFile("textures/Stone.png")) {
 		}
-		if (!TreeTexture.loadFromFile("textures/Tree.png")) {
+		if (!TreeSpringTexture.loadFromFile("textures/TreeSpring.png")) {
+		}
+		if (!TreeSummerTexture.loadFromFile("textures/TreeSummer.png")) {
+		}
+		if (!TreeAutumnTexture.loadFromFile("textures/TreeAutumn.png")) {
+		}
+		if (!TreeWinterTexture.loadFromFile("textures/TreeWinter.png")) {
 		}
 		if (!ControlsMenuTexture.loadFromFile("textures/Controls.png")) {
 		}
@@ -56,21 +82,60 @@ public:
 		}
 		if (!DestroyTexture.loadFromFile("textures/Destroy.png")) {
 		}
-		if (!FarmTexture.loadFromFile("textures/Field.png")) {
+		if (!FarmSpringTexture.loadFromFile("textures/FieldSpring.png")) {
+		}
+		if (!FarmSummerTexture.loadFromFile("textures/FieldSummer.png")) {
+		}
+		if (!FarmWinterTexture.loadFromFile("textures/FieldWinter.png")) {
+		}
+		if (!FarmAutumnTexture.loadFromFile("textures/FieldAutumn.png")) {
 		}
 		if (!MineTexture.loadFromFile("textures/Mine.png")) {
 		}
+		if (!LumberjackTexture.loadFromFile("textures/WoodCutter.png")) {
+		}
+
+		//text
+		WheatText.setCharacterSize(24);
+		WheatText.setFillColor(sf::Color::Red); 
+		WheatText.setPosition(screenWidth*tileSize*0.2, screenHeight*tileSize*0.85); 
+		//FoodText.setPosition(20, 20);
+		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
+			// Handle loading error
+		}
+		WheatText.setFont(font);
+		WheatText.setString("Wheat: " + std::to_string(0));
+		//text
+		StoneText.setCharacterSize(24);
+		StoneText.setFillColor(sf::Color::Black);
+		StoneText.setPosition(screenWidth * tileSize * 0.4, screenHeight * tileSize * 0.85);
+		//FoodText.setPosition(20, 20);
+		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
+			// Handle loading error
+		}
+		StoneText.setFont(font);
+		StoneText.setString("Stone: " + std::to_string(0));
 
 		//text
 		FoodText.setCharacterSize(24);
-		FoodText.setFillColor(sf::Color::Red); 
-		FoodText.setPosition(screenWidth*tileSize*0.05, screenHeight*tileSize*0.85); 
+		FoodText.setFillColor(sf::Color::Red);
+		FoodText.setPosition(screenWidth * tileSize * 0.05, screenHeight * tileSize * 0.85);
 		//FoodText.setPosition(20, 20);
 		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
 			// Handle loading error
 		}
 		FoodText.setFont(font);
 		FoodText.setString("Food: " + std::to_string(0));
+		//text
+		WoodText.setCharacterSize(24);
+		WoodText.setFillColor(sf::Color::Green);
+		WoodText.setPosition(screenWidth * tileSize * 0.55, screenHeight * tileSize * 0.85);
+		//FoodText.setPosition(20, 20);
+		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
+			// Handle loading error
+		}
+		WoodText.setFont(font);
+		WoodText.setString("Wood: " + std::to_string(0));
 
 
 		//text
@@ -92,7 +157,7 @@ public:
 		SelectedBuilding_number_of_workers.setString("0/0");
 
 	}
-	void print_screen(sf::RenderWindow& window, sf::View& view)
+	void print_screen( Season season)
 	{
 		const int aspectRatio = 1;
 		std::vector<std::vector<TileType>> map = mapManager.get_Visual_map();
@@ -107,12 +172,42 @@ public:
 				sf::Sprite sprite;
 				sprite.setPosition(j * tileSize, i * tileSize);
 				if (map[i][j] == Grass) {
-					sprite.setTexture(GrassTexture);
+					if (season == Spring)
+					{
+						sprite.setTexture(GrassSpringTexture);
+					}
+					else if (season == Summer)
+					{
+						sprite.setTexture(GrassSummerTexture);
+					}
+					else if (season == Autumn)
+					{
+						sprite.setTexture(GrassAutumnTexture);
+					}
+					else if (season == Winter)
+					{
+						sprite.setTexture(GrassWinterTexture);
+					}
 				}
-				if (map[i][j] == Tree) {
-					sprite.setTexture(TreeTexture);
+				else if (map[i][j] == Tree) {
+					if (season == Spring)
+					{
+						sprite.setTexture(TreeSpringTexture);
+					}
+					else if (season == Summer)
+					{
+						sprite.setTexture(TreeSummerTexture);
+					}
+					else if (season == Autumn)
+					{
+						sprite.setTexture(TreeAutumnTexture);
+					}
+					else if (season == Winter)
+					{
+						sprite.setTexture(TreeWinterTexture);
+					}
 				}
-				if (map[i][j] == Stone) {
+				else if (map[i][j] == Rocks) {
 					sprite.setTexture(StoneTexture);
 				}
 				else if (map[i][j] == VillagerTile) {
@@ -125,10 +220,28 @@ public:
 					sprite.setTexture(MineTexture);
 				}
 				else if (map[i][j] == FarmTile) {
-					sprite.setTexture(FarmTexture);
+					if (season == Spring)
+					{
+						sprite.setTexture(FarmSpringTexture);
+					}
+					else if (season == Summer)
+					{
+						sprite.setTexture(FarmSummerTexture);
+					}
+					else if (season == Autumn)
+					{
+						sprite.setTexture(FarmAutumnTexture);
+					}
+					else if (season == Winter)
+					{
+						sprite.setTexture(FarmWinterTexture);
+					}
 				}
 				else if (map[i][j] == DestroyTile) {
 					sprite.setTexture(DestroyTexture);
+				}
+				else if (map[i][j] == LumberjackTile) {
+					sprite.setTexture(LumberjackTexture);
 				}
 				sprite.setPosition(j * tileSize, i * tileSize);
 				sprite.setScale(tileSize / static_cast<float>(VillagerTexture.getSize().x), tileSize / static_cast<float>(VillagerTexture.getSize().y));
@@ -157,6 +270,9 @@ public:
 		}
 		//resources
 		FoodText.setString("Food: " + std::to_string(resources.get_food()));
+		WheatText.setString("Wheat: "+std::to_string(resources.get_wheat()));
+		StoneText.setString("Stone: " + std::to_string(resources.get_stone()));
+		WoodText.setString("Wood: " + std::to_string(resources.get_wood()));
 	//	FoodText.setPosition(screenWidth * tileSize * 0.05, screenHeight * tileSize * 0.85);
 		//FoodText.setFont(font);
 		// 
@@ -174,6 +290,9 @@ public:
 	//	SelectedBuilding.setPosition(screenWidth * tileSize * 0.05, screenHeight * tileSize * 0.85);
 		//SelectedBuilding.setFont(font);
 	 	window.draw(FoodText);
+		window.draw(WheatText);
+		window.draw(StoneText);
+		window.draw(WoodText);
 		window.draw(SelectedBuilding);
 		window.draw(SelectedBuilding_number_of_workers);
 	}

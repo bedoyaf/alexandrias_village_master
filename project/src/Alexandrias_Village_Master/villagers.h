@@ -86,8 +86,6 @@ public:
 					locy = newlocy;
 				}
 			}
-
-
 		}
 		else if (action == FindWorkplace)
 		{
@@ -122,17 +120,28 @@ public:
 			{
 				map.rewrite_RemoveChar(locx, locy);
 				action = Work;
-				//std::cout << "remove" << std::endl;
 			}
 			locx = newlocx;
 			locy = newlocy;
 
 		}
-		else if (action == Work)
+		else if (action == Work)//asi smazat
 		{
 			if (job == Miller)
 			{
 				resources.add_food(1);
+			}
+			else if (job == Farmer)
+			{
+				resources.add_wheat(1);
+			}
+			else if (job == Miner)
+			{
+				resources.add_stone(1);
+			}
+			else if (job == Lumberjack)
+			{
+				resources.add_wood(1);
 			}
 		}
 	}

@@ -138,7 +138,19 @@ public:
 		{
 			if (it->type == Mill)
 			{
-				resources.add_food(it->produce());
+				resources.make_bread(it->produce());
+			}
+			else if (it->type == LumberjackBuilding)
+			{
+				resources.add_wood(it->produce());
+			}
+			else if (it->type == Mine)
+			{
+				resources.add_stone(it->produce());
+			}
+			else if (it->type == Farm)
+			{
+				resources.add_wheat(it->produce());
 			}
 		}
 	}
@@ -148,9 +160,48 @@ public:
 		adding_structure = false;
 		map.rewrite_RemoveChar(locx, locy);
 	}
+	bool check_if_we_can_afford_building(BuildingType type)
+	{
+		if (type == Mill)
+		{
+			if (resources.get_stone() >= MillPrice)
+			{
+				resources.add_stone(-MillPrice);
+				return true;
+			}
+			return false;
+		}
+		else if (type == Farm)
+		{
+			if (resources.get_wood() >= FarmPrice)
+			{
+				resources.add_wood(-FarmPrice);
+				return true;
+			}
+			return false;
+		}
+		else if (type == LumberjackBuilding)
+		{
+			if (resources.get_stone() >= LumberjackPrice)
+			{
+				resources.add_stone(-LumberjackPrice);
+				return true;
+			}
+			return false;
+		}
+		else if (type == Mine)
+		{
+			if (resources.get_wood() >= MinePrice)
+			{
+				resources.add_wood(-MinePrice);
+				return true;
+			}
+			return false;
+		}
+	}
 	bool tile_is_suitable_type_for_building(int x, int y)
 	{
-		auto gamemap = map.get_VisualEmpty_map();
+		auto gamemap = map.get_VisualStructures_map();
 		if (currentType == Farm)
 		{
 			TileType tile = gamemap[x][y];
@@ -164,7 +215,17 @@ public:
 		}
 		else if (currentType == Mine)
 		{
-			if (gamemap[x][y] == Stone)
+			if (gamemap[x][y] == Rocks)
+			{
+				return true;
+			}
+			else {
+				return false;
+			}
+		}
+		else if (currentType == LumberjackBuilding)
+		{
+			if (gamemap[x][y] == Tree)
 			{
 				return true;
 			}

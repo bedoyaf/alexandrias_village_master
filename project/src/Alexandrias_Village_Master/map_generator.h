@@ -8,10 +8,8 @@
 #ifndef mapGenerator
 #define mapGenerator
 
-// Initialize permutation table
 static int p[512];
 
-// Define Perlin noise functions
 static double interpolate(double a, double b, double t) {
 	return (1 - t) * a + t * b;
 }
@@ -42,7 +40,7 @@ static double perlin(double x, double y) {
 			grad(p[BB], x - 1, y - 1), u), v);
 }
 
-// Initialize permutation table
+
 
 
 static void initPerlin() {
@@ -52,19 +50,16 @@ static void initPerlin() {
 	}
 }
 
-// Generate 2D vector of terrain enums using Perlin noise
 static std::vector<std::vector<TileType>> generateTerrain(int width, int height) {
 	std::vector<std::vector<TileType>> terrainMap(height, std::vector<TileType>(width));
 
-	// Generate Perlin noise map
 	for (int y = 0; y < height; ++y) {
 		for (int x = 0; x < width; ++x) {
 			double nx = x / double(width) - 0.5;
 			double ny = y / double(height) - 0.5;
 			double noise = perlin(10 * nx, 10 * ny);
-			// Determine terrain type based on noise value
 			if (noise < -0.1) {
-				terrainMap[y][x] = TileType::Stone;
+				terrainMap[y][x] = TileType::Rocks;
 			}
 			else if (noise < 0.3) {
 				terrainMap[y][x] = TileType::Grass;
@@ -84,46 +79,21 @@ class Map {
 private:
 	std::vector<std::vector<TileType>> visualMap;
 	std::vector<std::vector<TileType>> visualMapEmpty;
+	std::vector<std::vector<TileType>> visualMapStructures;
 public:
 	void generateMap()
 	{
-		/*for (int i = 0;i < gameHeight;++i)
-		{
-			std::vector<TileType> temp;
-			for (int j = 0;j < gameWidth;++j)
-			{
-				temp.push_back(Grass);
-			}
-			visualMap.push_back(temp);
-		}
-
-
-		//add_structure_to_map(10, 10, 3, 'M');*/
-
 		initPerlin();
 
+		visualMap = generateTerrain(gameWidth, gameHeight);
 
-		int width = gameWidth;
-		int height = gameHeight;
-
-		visualMap = generateTerrain(width, height);
-
+		visualMapStructures = visualMap;
 		visualMapEmpty = visualMap;
 	}
-	/*void add_structure_to_map(int x, int y, int length, char sym)
-	{
-		for (int i = x;i < x+length;++i)
-		{
-			for (int j = y;j < y+length;++j)
-			{
-				visualMap[i][j]=sym;
-			}
-		}
-	}*/
 	void add_structure_to_map(int x, int y, TileType type)
 	{
 		visualMap[x][y] = type;
-		visualMapEmpty[x][y] = type;
+		visualMapStructures[x][y] = type;
 	}
 	void add_planned_structure_to_map(int x, int y, TileType type)
 	{
@@ -131,8 +101,8 @@ public:
 	}
 	void destroy_structure_on_map(int x, int y) //Todo poresit aby mazani davalo puvodni texturu
 	{
-		visualMap[x][y] = Grass;
-		visualMapEmpty[x][y] = Grass;
+		visualMap[x][y] = visualMapEmpty[x][y];
+		visualMapStructures[x][y] = visualMapEmpty[x][y];
 	}
 	void rewrite_AddChar(int i, int j, TileType type)
 	{
@@ -140,21 +110,17 @@ public:
 	}
 	void rewrite_RemoveChar(int i, int j)
 	{
-		visualMap[i][j] = visualMapEmpty[i][j];
+		visualMap[i][j] = visualMapStructures[i][j];
 	}
 	bool check_if_there_is_a_structure(int i, int j)
 	{
-		if (visualMap[i][j] != Grass)
+		if (visualMap[i][j] != Grass &&visualMap[i][j]!= Rocks && visualMap[i][j]!= Tree)
 		{
 			return true;
 		}
 		return false;
 	}
 	std::vector<std::vector<TileType>> get_Visual_map() { return visualMap; }
-	std::vector<std::vector<TileType>> get_VisualEmpty_map() { return visualMapEmpty; }
+	std::vector<std::vector<TileType>> get_VisualStructures_map() { return visualMapStructures; }
 };
-
-
-
-
 #endif
