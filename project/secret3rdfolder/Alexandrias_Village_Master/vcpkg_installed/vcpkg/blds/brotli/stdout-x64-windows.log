@@ -1,0 +1,23 @@
+-- Downloading https://github.com/google/brotli/archive/e61745a6b7add50d380cfd7d3883dd6c62fc2c71.tar.gz -> google-brotli-e61745a6b7add50d380cfd7d3883dd6c62fc2c71.tar.gz...
+-- Extracting source C:/Users/filip/AppData/Local/vcpkg/downloads/google-brotli-e61745a6b7add50d380cfd7d3883dd6c62fc2c71.tar.gz
+-- Applying patch install.patch
+-- Applying patch fix-arm-uwp.patch
+-- Applying patch pkgconfig.patch
+-- Using source at E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/brotli/src/6c62fc2c71-3fc02d8e7f.clean
+-- Found external ninja('1.11.0').
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/lib/pkgconfig/libbrotlicommon.pc
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/lib/pkgconfig/libbrotlidec.pc
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/lib/pkgconfig/libbrotlienc.pc
+-- Using cached mingw-w64-x86_64-pkgconf-1~2.1.0-1-any.pkg.tar.zst.
+-- Using cached msys2-msys2-runtime-3.4.9-3-x86_64.pkg.tar.zst.
+-- Using msys root at C:/Users/filip/AppData/Local/vcpkg/downloads/tools/msys2/023cdb3ca06f77f2
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/debug/lib/pkgconfig/libbrotlicommon.pc
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/debug/lib/pkgconfig/libbrotlidec.pc
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/debug/lib/pkgconfig/libbrotlienc.pc
+-- Installing: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/share/unofficial-brotli/unofficial-brotli-config.cmake
+-- Installing: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/share/brotli/usage
+-- Installing: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/brotli_x64-windows/share/brotli/copyright
+-- Performing post-build validation

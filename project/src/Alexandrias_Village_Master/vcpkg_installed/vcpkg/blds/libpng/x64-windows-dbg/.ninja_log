@@ -1,0 +1,23 @@
+# ninja log v5
+26	583	7358334966113248	CMakeFiles/png.dir/pngget.c.obj	9e761eed66580660
+115	606	7358334966339045	CMakeFiles/png.dir/pngtrans.c.obj	a2250e986c969bfa
+71	629	7358334966599934	CMakeFiles/png.dir/pngrio.c.obj	ff039f0c243d0e0b
+59	651	7358334966589908	CMakeFiles/png.dir/pngread.c.obj	82e6226645964e89
+37	671	7358334966894260	CMakeFiles/png.dir/pngmem.c.obj	15edcda56c4924ad
+82	673	7358334966914229	CMakeFiles/png.dir/pngrtran.c.obj	af7728caeb0dbf7e
+93	675	7358334967029721	CMakeFiles/png.dir/pngrutil.c.obj	da767f77c9bc3cb3
+48	736	7358334967578813	CMakeFiles/png.dir/pngpread.c.obj	81af48a4e3f7be52
+104	739	7358334967643994	CMakeFiles/png.dir/pngset.c.obj	19bc5fb8bb1e69ba
+16	742	7358334967653973	CMakeFiles/png.dir/pngerror.c.obj	ea8dc37911a25103
+127	745	7358334967759266	CMakeFiles/png.dir/pngwio.c.obj	2c2561d887afd097
+5	747	7358334967779361	CMakeFiles/png.dir/png.c.obj	8c63375d872b9265
+652	781	7358334968150101	CMakeFiles/png-fix-itxt.dir/contrib/tools/png-fix-itxt.c.obj	973ed309924712bd
+629	807	7358334968377367	CMakeFiles/pngfix.dir/contrib/tools/pngfix.c.obj	a943e38dec70f54d
+140	815	7358334968462520	CMakeFiles/png.dir/pngwrite.c.obj	7dd413bd79ecd31e
+584	1019	7358334970517482	CMakeFiles/png.dir/pngwtran.c.obj	3d9d18f47175e963
+606	1037	7358334970708122	CMakeFiles/png.dir/pngwutil.c.obj	18e13b4ca7899434
+781	1204	7358334972161808	png-fix-itxt.exe	d66532ad355d5e99
+1037	1449	7358334974557467	libpng16d.dll	8b1a4724a3e78e49
+1037	1449	7358334974557467	libpng16d.lib	8b1a4724a3e78e49
+1449	1913	7358334979242085	pngfix.exe	5d270a53831e8acf
+1913	1989	0	CMakeFiles/install.util	dd6cf3c6e974dadf

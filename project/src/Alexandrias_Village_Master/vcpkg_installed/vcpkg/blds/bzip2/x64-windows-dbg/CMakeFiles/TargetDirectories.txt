@@ -1,0 +1,6 @@
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/bzip2/x64-windows-dbg/CMakeFiles/bz2.dir
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/bzip2/x64-windows-dbg/CMakeFiles/edit_cache.dir
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/bzip2/x64-windows-dbg/CMakeFiles/rebuild_cache.dir
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/bzip2/x64-windows-dbg/CMakeFiles/list_install_components.dir
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/bzip2/x64-windows-dbg/CMakeFiles/install.dir
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/bzip2/x64-windows-dbg/CMakeFiles/install/local.dir

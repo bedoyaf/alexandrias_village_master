@@ -1,0 +1,11 @@
+# ninja log v5
+40	137	7358335051129699	CMakeFiles/bz2.dir/randtable.c.obj	57ed5e3f7b73eedf
+27	177	7358335051149798	CMakeFiles/bz2.dir/crctable.c.obj	971a1877da957874
+16	178	7358335051169812	CMakeFiles/bz2.dir/huffman.c.obj	7124df2aebda9238
+4	178	7358335051314963	CMakeFiles/bz2.dir/blocksort.c.obj	f61b0bb4b4573223
+51	178	7358335051410125	CMakeFiles/bz2.dir/compress.c.obj	b43d9122dd87a22e
+63	178	7358335051500772	CMakeFiles/bz2.dir/decompress.c.obj	9a806d75b3d66e9d
+75	207	7358335051854720	CMakeFiles/bz2.dir/bzlib.c.obj	1b4e1b844e962e6a
+207	686	7358335056321215	bz2d.dll	b2adc5e36079ec5d
+207	686	7358335056321215	bz2d.lib	b2adc5e36079ec5d
+686	745	0	CMakeFiles/install.util	48bd40caa337afb

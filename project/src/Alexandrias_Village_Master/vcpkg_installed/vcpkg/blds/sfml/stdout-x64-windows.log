@@ -1,0 +1,29 @@
+-- Downloading https://github.com/SFML/SFML/archive/2.6.0.tar.gz -> SFML-SFML-2.6.0.tar.gz...
+-- Extracting source C:/Users/filip/AppData/Local/vcpkg/downloads/SFML-SFML-2.6.0.tar.gz
+-- Applying patch fix-dependencies.patch
+-- Using source at E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/sfml/src/2.6.0-2d6a42d05d.clean
+-- Found external ninja('1.11.0').
+-- Configuring x64-windows
+CMake Warning at E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/x64-windows/share/vcpkg-cmake/vcpkg_cmake_configure.cmake:318 (message):
+  The following variables are not used in CMakeLists.txt:
+
+      SFML_MISC_INSTALL_PREFIX
+      SFML_WARNINGS_AS_ERRORS
+
+  Please recheck them and remove the unnecessary options from the
+  `vcpkg_cmake_configure` call.
+
+  If these options should still be passed for whatever reason, please use the
+  `MAYBE_UNUSED_VARIABLES` argument.
+Call Stack (most recent call first):
+  C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/7712e31893217c566173961ad3681c19856e69e6/portfile.cmake:17 (vcpkg_cmake_configure)
+  scripts/ports.cmake:170 (include)
+
+
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Using cached mingw-w64-x86_64-pkgconf-1~2.1.0-1-any.pkg.tar.zst.
+-- Using cached msys2-msys2-runtime-3.4.9-3-x86_64.pkg.tar.zst.
+-- Using msys root at C:/Users/filip/AppData/Local/vcpkg/downloads/tools/msys2/023cdb3ca06f77f2
+-- Installing: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/sfml_x64-windows/share/sfml/copyright
+-- Performing post-build validation

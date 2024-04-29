@@ -1,0 +1,14 @@
+-- Downloading https://gitlab.xiph.org/xiph/ogg/-/archive/v1.3.5/ogg-v1.3.5.tar.gz -> xiph-ogg-v1.3.5.tar.gz...
+-- Extracting source C:/Users/filip/AppData/Local/vcpkg/downloads/xiph-ogg-v1.3.5.tar.gz
+-- Using source at E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/src/v1.3.5-1a4243fef9.clean
+-- Found external ninja('1.11.0').
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/libogg_x64-windows/lib/pkgconfig/ogg.pc
+-- Using cached mingw-w64-x86_64-pkgconf-1~2.1.0-1-any.pkg.tar.zst.
+-- Using cached msys2-msys2-runtime-3.4.9-3-x86_64.pkg.tar.zst.
+-- Using msys root at C:/Users/filip/AppData/Local/vcpkg/downloads/tools/msys2/023cdb3ca06f77f2
+-- Fixing pkgconfig file: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/libogg_x64-windows/debug/lib/pkgconfig/ogg.pc
+-- Installing: E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/libogg_x64-windows/share/libogg/copyright
+-- Performing post-build validation

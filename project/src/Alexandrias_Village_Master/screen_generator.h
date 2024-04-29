@@ -8,6 +8,8 @@
 #include "map_generator.h"
 #include "Resources.h"
 #include "structure_manager.h"
+#include <filesystem>
+#include <filesystem>
 
 #ifndef screenGenerator
 #define screenGenerator
@@ -55,6 +57,8 @@ public:
 	{
 		//textures
 		if (!VillagerTexture.loadFromFile("textures/villager.png")) {
+			std::filesystem::path currentPath = std::filesystem::current_path();
+			std::cout << std::filesystem::current_path();
 		}
 		if (!GrassSpringTexture.loadFromFile("textures/GrassSpring.png")) {
 		}

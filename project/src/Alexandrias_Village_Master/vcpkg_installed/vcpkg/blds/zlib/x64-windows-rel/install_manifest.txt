@@ -1,0 +1,4 @@
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/zlib_x64-windows/lib/zlib.lib
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/zlib_x64-windows/bin/zlib1.dll
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/zlib_x64-windows/include/zconf.h
+E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/pkgs/zlib_x64-windows/include/zlib.h

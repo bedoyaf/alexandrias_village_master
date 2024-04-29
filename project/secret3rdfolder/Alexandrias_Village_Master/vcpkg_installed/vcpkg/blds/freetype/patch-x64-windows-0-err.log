@@ -1,0 +1,11 @@
+Checking patch CMakeLists.txt...
+Hunk #1 succeeded at 430 (offset 102 lines).
+Checking patch include/freetype/freetype.h...
+Hunk #1 succeeded at 1069 (offset 31 lines).
+Hunk #2 succeeded at 2087 (offset 172 lines).
+Checking patch src/base/ftobjs.c...
+Hunk #1 succeeded at 565 (offset 37 lines).
+Hunk #2 succeeded at 1337 (offset 139 lines).
+Applied patch CMakeLists.txt cleanly.
+Applied patch include/freetype/freetype.h cleanly.
+Applied patch src/base/ftobjs.c cleanly.
