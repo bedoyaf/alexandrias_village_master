@@ -50,10 +50,19 @@ private:
 		currentSeason = seasons[seasonIndex];
 	}
 
+/*	void check_if_villagers_found_work()
+	{
+		auto newWorkers = work.villagers_get_any_villagers_that_came_to_work();
+		structures.assign_new_workers_to_buildings(newWorkers);
+
+	}*/
 	void make_round_tick(Villager_work& work, Structures_Manager& structures, Map& map, Resources& resources)
 	{
 		work.villagers_action();
-		structures.make_buildings_produce_resources();
+		structures.make_buildings_produce_resources(currentSeason);
+		//check_if_villagers_found_work();
+
+
 		seasonTimer++;
 		if (seasonInterval <= seasonTimer)
 		{
@@ -69,7 +78,7 @@ private:
 	}
 public:
 
-	AlexandriasVillageMaster(int tileSize, sf::RenderWindow& window_, sf::View& view_):window(window_), view(view_),work(map, resources), structures(map, work, resources), screen(tileSize, map, resources, structures, window_, view_)
+	AlexandriasVillageMaster(int tileSize, sf::RenderWindow& window_, sf::View& view_):window(window_), view(view_), work(map, resources), structures(map, work, resources), screen(tileSize, map, resources, structures, window_, view_)
 	{
 		map.generateMap();
 
@@ -88,8 +97,12 @@ public:
 					{
 						if (event.key.code == sf::Keyboard::R) {
 							//make_round_tick(work, structures, map, resources);
-							work.add_villager();
-							structures.check_if_buildings_needs_workers();
+							
+							if (resources.get_food() >= villagerPrice) {
+								resources.add_food(-villagerPrice);
+								work.add_villager();
+								structures.check_if_buildings_needs_workers();
+							}
 						}
 						else if (event.key.code == sf::Keyboard::X)
 						{

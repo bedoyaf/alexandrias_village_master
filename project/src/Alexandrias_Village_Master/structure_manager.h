@@ -6,7 +6,7 @@
 #include "map_generator.h"
 #include "constants.h"
 #include "villagers.h"
-
+#include <tuple>
 #ifndef Structures
 #define Structures
 struct Building
@@ -38,10 +38,24 @@ struct Building
 	}
 	std::string ToString()
 	{
-		if (type == Mill)
-		{
+		switch (type) {
+		case Mill:
 			return "Mill";
+		case Farm:
+			return "Farm";
+		case Destroy:
+			return "Destroy";
+		case Select:
+			return "Select";
+		case Mine:
+			return "Mine";
+		case LumberjackBuilding:
+			return "LumberjackBuilding";
+		default:
+			return "Unknown";
 		}
+
+
 	}
 };
 
@@ -132,7 +146,7 @@ public:
 		}
 	}
 	bool was_building_selected() { return selected; }
-	void make_buildings_produce_resources()
+	void make_buildings_produce_resources(Season season)
 	{
 		for (auto it = buildings.begin();it != buildings.end();++it)
 		{
@@ -150,7 +164,11 @@ public:
 			}
 			else if (it->type == Farm)
 			{
-				resources.add_wheat(it->produce());
+				if (season != Winter)
+				{
+					resources.add_wheat(it->produce());
+				}
+				
 			}
 		}
 	}
@@ -248,8 +266,10 @@ public:
 			currentTile = symbol;
 			adding_structure = true;
 			currentcapacity = capacity;
-			locx = generate_random_number_in_interval(0, gameHeight - 1);
-			locy = generate_random_number_in_interval(0, gameWidth - 1);
+			//locx = generate_random_number_in_interval(0, gameHeight - 1);
+			//locy = generate_random_number_in_interval(0, gameWidth - 1);
+			locx = gameHeight / 2;
+			locy = gameWidth / 2;
 			map.add_planned_structure_to_map(locx,locy,currentTile); //predelat aby to bralo podle tlacitka
 		}
 		else
@@ -318,7 +338,7 @@ public:
 		std::vector<Villager> villagers = work.get_villagers();
 		for (int i = 0;i < villagers.size(); ++i)
 		{
-			if (!villagers[i].check_if_job_checks_out(newjob) && givenjobs < aviableJobs)
+			if (!villagers[i].check_if_job_checks_out(newjob) && givenjobs < aviableJobs && villagers[i].get_action()==Idle)
 			{
 				givenjobs++;
 				villagers[i].give_job(newjob);
@@ -335,5 +355,28 @@ public:
 		work.set_villagers(villagers);
 		return givenjobs;
 	}
+	/*std::vector<Building>::iterator find_if_there_is_building_return_iterator(int x, int y)
+	{
+		for (auto it = buildings.begin();it != buildings.end();++it)
+		{
+			if (it->x == x && it->y == y)
+			{
+				return it;
+			}
+		}
+		return buildings.end();
+	}
+	void assign_new_workers_to_buildings(std::vector<Villager> newWorkers)
+	{
+		for (auto it = newWorkers.begin(); it != newWorkers.end(); ++it)
+		{
+			std::tuple<int,int> workersLocation = it->get_loc();
+			auto buildingIterator = find_if_there_is_building_return_iterator(std::get<0>(workersLocation), std::get<1>(workersLocation));
+			if (buildingIterator != buildings.end())
+			{
+				buildingIterator->working++;
+			}
+		}
+	}*/
 };
 #endif

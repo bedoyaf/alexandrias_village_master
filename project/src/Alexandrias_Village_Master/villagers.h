@@ -11,13 +11,7 @@
 
 
 
-/*
-ok pointry nebudou fungovat
-chce to udelat vesnicany existujici jenom kdyz nemaji praci
-resources jdou z budov
 
-
-*/
 int generate_random_number_in_interval(int min, int max)
 {
 	std::random_device rd;
@@ -125,24 +119,8 @@ public:
 			locy = newlocy;
 
 		}
-		else if (action == Work)//asi smazat
+		else if (action == Work)
 		{
-			if (job == Miller)
-			{
-				resources.add_food(1);
-			}
-			else if (job == Farmer)
-			{
-				resources.add_wheat(1);
-			}
-			else if (job == Miner)
-			{
-				resources.add_stone(1);
-			}
-			else if (job == Lumberjack)
-			{
-				resources.add_wood(1);
-			}
 		}
 	}
 	void give_job(Job& newjob)
@@ -170,6 +148,9 @@ public:
 	{
 		return action;
 	}
+	std::tuple<int, int> get_loc() {
+		return std::make_pair(locx, locy);
+	}
 };
 
 class Villager_work
@@ -185,7 +166,7 @@ public:
 	{
 		for (auto it = villagers.begin();it != villagers.end();++it)
 		{
-			it->take_action(map, resources);
+			
 			if (it->get_action() == Work)
 			{
 				size_t index = std::distance(villagers.begin(), it);
@@ -194,6 +175,7 @@ public:
 				indexes_to_erase.push_back(index);
 				std::sort(indexes_to_erase.begin(), indexes_to_erase.end(), std::greater<int>());
 			}
+			it->take_action(map, resources);
 		}
 		if (!Are_Villagers_FindingWorkPlace())
 		{
@@ -204,6 +186,19 @@ public:
 			indexes_to_erase.clear();
 		}
 	}
+/*	std::vector<Villager> villagers_get_any_villagers_that_came_to_work()
+	{
+		std::vector<Villager> workers;
+		for (auto it = villagers.begin();it != villagers.end();++it)
+		{
+
+			if (it->get_action() == Work)
+			{
+				workers.push_back(*it);
+			}
+		}
+		return workers;
+	}*/
 	bool Are_Villagers_FindingWorkPlace()
 	{
 		for (auto it = villagers.begin();it != villagers.end();++it)

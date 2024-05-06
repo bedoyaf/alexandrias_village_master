@@ -16,7 +16,7 @@ enum TileType {VillagerTile, MillTile, DestroyTile, Grass, Rocks, Tree, MineTile
 enum Season {Spring, Summer, Autumn, Winter};
 
 const Season seasons[4] = { Spring, Summer, Autumn, Winter };
-const int seasonInterval = 5;
+const int seasonInterval = 15;
 
 const int UnemployedCapacity = 0;
 const int MillerCapacity = 5;
@@ -30,6 +30,7 @@ const int MillPrice = 20;
 const int FarmPrice = 10;
 const int LumberjackPrice = 20;
 const int MinePrice = 10;
+const int villagerPrice = 5;
 
 
 #endif
