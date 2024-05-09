@@ -32,5 +32,6 @@ const int LumberjackPrice = 20;
 const int MinePrice = 10;
 const int villagerPrice = 5;
 
+const int villagerHunger = 1;
 
 #endif

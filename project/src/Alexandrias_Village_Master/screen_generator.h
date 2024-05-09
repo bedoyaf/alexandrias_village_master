@@ -102,7 +102,7 @@ public:
 		//text
 		WheatText.setCharacterSize(24);
 		WheatText.setFillColor(sf::Color::Red); 
-		WheatText.setPosition(screenWidth*tileSize*0.2, screenHeight*tileSize*0.85); 
+		WheatText.setPosition(screenWidth*tileSize*0.25, screenHeight*tileSize*0.85); 
 		//FoodText.setPosition(20, 20);
 		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
 			// Handle loading error
@@ -112,7 +112,7 @@ public:
 		//text
 		StoneText.setCharacterSize(24);
 		StoneText.setFillColor(sf::Color::Black);
-		StoneText.setPosition(screenWidth * tileSize * 0.4, screenHeight * tileSize * 0.85);
+		StoneText.setPosition(screenWidth * tileSize * 0.45, screenHeight * tileSize * 0.85);
 		//FoodText.setPosition(20, 20);
 		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
 			// Handle loading error
@@ -133,7 +133,7 @@ public:
 		//text
 		WoodText.setCharacterSize(24);
 		WoodText.setFillColor(sf::Color::Green);
-		WoodText.setPosition(screenWidth * tileSize * 0.55, screenHeight * tileSize * 0.85);
+		WoodText.setPosition(screenWidth * tileSize * 0.65, screenHeight * tileSize * 0.85);
 		//FoodText.setPosition(20, 20);
 		if (!font.loadFromFile("textures/Seagram tfb.ttf")) {
 			// Handle loading error

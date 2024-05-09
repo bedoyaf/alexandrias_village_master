@@ -69,6 +69,25 @@ private:
 			seasonTimer = 0;
 			move_season();
 		}
+		Hunger();
+	}
+
+	void Hunger()
+	{
+		size_t numberOfVillagers = structures.get_number_of_working_villagers() + work.get_number_of_Idle_villagers();
+		if (resources.get_food() < 0 && numberOfVillagers>0)
+		{
+			int villagersToDelete = -1 * resources.get_food() / villagerHunger;
+			if (villagersToDelete > numberOfVillagers) { villagersToDelete = numberOfVillagers; }
+			villagersToDelete = work.kill_villagers(villagersToDelete);
+			structures.kill_villagers(villagersToDelete);
+		}
+		else if (resources.get_food() < 0)
+		{
+			int food = resources.get_food();
+			resources.add_food(-food);
+		}
+		resources.add_food(-numberOfVillagers);
 	}
 
 

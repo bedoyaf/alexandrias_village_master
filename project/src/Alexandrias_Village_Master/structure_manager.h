@@ -28,9 +28,9 @@ struct Building
 		map.add_structure_to_map(x, y, tile);
 		type = _type;
 	}
-	Villager add_worker(std::shared_ptr<Villager> worker)
+	void add_worker(int num)
 	{
-		working++;
+		working+=num;
 	}
 	int produce()
 	{
@@ -127,6 +127,33 @@ public:
 	Structures_Manager(Map& map_ref, Villager_work& work_ref, Resources& resources_ref)
 		: map(map_ref), work(work_ref), resources(resources_ref) {	}
 
+	size_t get_number_of_working_villagers()
+	{
+		size_t num=0;
+		for (auto it = buildings.begin();it != buildings.end();++it)
+		{
+			num += it->working;
+		}
+		return num;
+	}
+	size_t kill_villagers(size_t num)
+	{
+		size_t killed = 0;
+		size_t buildingIndex = 0;
+		for (size_t i = 0; i< num; ++i)
+		{
+			if (buildings[buildingIndex].working > 0)
+			{
+				killed++;
+				buildings[buildingIndex].add_worker(-1);
+			}
+			if (buildings[buildingIndex].working <= 0)
+			{
+				buildingIndex++;
+			}
+		}
+		return num - killed;
+	}
 	auto get_selected_building() { return buildings[selectedBuilding]; }
 	void change_capacity_of_workers_in_selected_building(int change)
 	{
@@ -152,7 +179,7 @@ public:
 		{
 			if (it->type == Mill)
 			{
-				resources.make_bread(it->produce());
+				resources.make_bread(4*it->produce());
 			}
 			else if (it->type == LumberjackBuilding)
 			{
@@ -166,7 +193,7 @@ public:
 			{
 				if (season != Winter)
 				{
-					resources.add_wheat(it->produce());
+					resources.add_wheat(4*it->produce());
 				}
 				
 			}

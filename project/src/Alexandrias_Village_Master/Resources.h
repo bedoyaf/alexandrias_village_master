@@ -9,7 +9,7 @@
 class Resources {
 private:
 	int wheat = 20;
-	int food=20;
+	int food=200;
 	int stone = 20;
 	int wood = 20;
 public:

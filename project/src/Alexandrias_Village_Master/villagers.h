@@ -223,6 +223,40 @@ public:
 	{
 		villagers = _villagers;
 	}
+
+	size_t kill_villagers(size_t num)
+	{
+		size_t killed=0;
+		std::vector<size_t> indexes_to_erase;
+		for (auto it = villagers.begin(); it != villagers.end(); ++it)
+		{
+			if (it->get_action() == Idle && killed < num)
+			{
+				size_t index = std::distance(villagers.begin(), it);
+				indexes_to_erase.push_back(index);
+				killed++;
+			}
+		}
+		for (auto it = indexes_to_erase.rbegin(); it != indexes_to_erase.rend(); ++it) {
+			auto it2 = villagers.begin() + *it;
+			std::tuple<int, int> loc = it2->get_loc();
+			map.rewrite_RemoveChar(std::get<0>(loc),std::get<1>(loc));
+			villagers.erase(it2);
+		}
+		return num - killed;
+	}
+	size_t get_number_of_Idle_villagers()
+	{
+		size_t num=0;
+		for (auto it = villagers.begin(); it != villagers.end(); ++it)
+		{
+			if (it->get_action() == Idle)
+			{
+				num++;
+			}
+		}
+		return num;
+	}
 };
 
 
