@@ -5,4 +5,4 @@ Architecture: x64-windows
 Multi-Arch: same
 Abi: 3dbb008a7d8166dc691da7602ae99e9b165823ebabbb7f97f414bd057aaef41e
 Description: A compression library
-Status: install ok installed
+Status: purge ok not-installed

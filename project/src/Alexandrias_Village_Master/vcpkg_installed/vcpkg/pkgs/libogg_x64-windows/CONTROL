@@ -4,5 +4,5 @@ Port-Version: 1
 Depends: vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: 478117c99d1b512a79e6173f5e913cc92f3b7e30d3fb7d512312eedae6d69aab
+Abi: 822a5cc30199dcea970cecd013ad03fb7eadab1fba99f0d4b894deb2b091f6d7
 Description: Ogg is a multimedia container format, and the native file and stream format for the Xiph.org multimedia codecs.

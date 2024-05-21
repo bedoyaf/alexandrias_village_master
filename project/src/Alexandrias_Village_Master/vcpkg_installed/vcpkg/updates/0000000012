@@ -1,8 +1,9 @@
-Package: openal-soft
-Version: 1.23.1
+Package: brotli
+Version: 1.0.9
+Port-Version: 5
 Depends: vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: ff0e020d8fce99bdd0ad9df2e29c5e84d4d25fd54af9f1ca32be820d03a8eba1
-Description: OpenAL Soft is an LGPL-licensed, cross-platform, software implementation of the OpenAL 3D audio API.
-Status: install ok half-installed
+Abi: ccfb74ef77774d9eaebed78f6f6564c03deef95aa6f3fdcace8dd6ba3f265be5
+Description: a generic-purpose lossless compression algorithm that compresses data using a combination of a modern variant of the LZ77 algorithm, Huffman coding and 2nd order context modeling.
+Status: purge ok half-installed

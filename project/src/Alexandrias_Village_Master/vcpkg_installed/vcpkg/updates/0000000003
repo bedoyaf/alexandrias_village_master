@@ -1,6 +1,7 @@
-Package: vcpkg-cmake
-Version: 2023-05-04
+Package: freetype
+Feature: zlib
+Depends: zlib
 Architecture: x64-windows
 Multi-Arch: same
-Abi: 2aa393b4a27ae61f62cff1f03614b91ec8ef51978089edf0fe45d34279689e24
-Status: install ok installed
+Description: Use zlib instead of internal library for DEFLATE
+Status: purge ok half-installed

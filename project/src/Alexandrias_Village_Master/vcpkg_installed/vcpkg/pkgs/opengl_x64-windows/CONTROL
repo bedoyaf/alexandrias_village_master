@@ -4,5 +4,5 @@ Port-Version: 3
 Depends: opengl-registry
 Architecture: x64-windows
 Multi-Arch: same
-Abi: f7f40964e704af339ec284369f4301b26dea0690fba237f41f99603c8548ad92
+Abi: d44fbced86ac4e97d6bb5ecaf7372e932397779c6be3e9b9d2e74dbb6ae7609e
 Description: Open Graphics Library (OpenGL)[3][4][5] is a cross-language, cross-platform application programming interface (API) for rendering 2D and 3D vector graphics.

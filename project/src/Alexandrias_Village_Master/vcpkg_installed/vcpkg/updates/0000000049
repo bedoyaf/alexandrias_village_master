@@ -1,0 +1,7 @@
+Package: egl-registry
+Version: 2022-09-20
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 70dde534399dc7773eb75b225b73853c912f531e54e60bfeaf1000ac03e304f8
+Description: the EGL API and Extension Registry
+Status: install ok installed

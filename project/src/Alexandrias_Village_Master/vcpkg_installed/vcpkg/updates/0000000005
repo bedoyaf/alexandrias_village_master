@@ -1,8 +1,7 @@
-Package: stb
-Version: 2023-04-11
-Port-Version: 1
+Package: freetype
+Feature: bzip2
+Depends: bzip2
 Architecture: x64-windows
 Multi-Arch: same
-Abi: ad451a524a219f2a94b32490046a3a70cca7da5d63e17a66c29e4e265123b9af
-Description: public domain header-only libraries
-Status: install ok installed
+Description: Support bzip2 compressed fonts.
+Status: purge ok half-installed

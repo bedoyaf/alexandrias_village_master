@@ -14,7 +14,7 @@
 #############################################
 # localized /showIncludes string
 
-msvc_deps_prefix = Note: including file: 
+msvc_deps_prefix = Poznámka: Včetně souboru: 
 
 
 #############################################
@@ -29,7 +29,7 @@ rule CUSTOM_COMMAND
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = "C:\Program Files\CMake\bin\cmake.exe" --regenerate-during-build -S"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg\scripts\detect_compiler" -B"E:\Matfyz repozitáře\bedoyaf\project\secret3rdfolder\Alexandrias_Village_Master\vcpkg_installed\vcpkg\blds\detect_compiler\x64-windows-rel"
+  command = "C:\Program Files\CMake\bin\cmake.exe" --regenerate-during-build -S"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg\scripts\detect_compiler" -BC:\Users\Uživatel\Desktop\cppklonovani\pet\bedoyaf\project\src\Alexandrias_Village_Master\vcpkg_installed\vcpkg\blds\detect_compiler\x64-windows-rel
   description = Re-running CMake...
   generator = 1
 

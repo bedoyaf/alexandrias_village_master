@@ -1,5 +1,4 @@
-﻿#include "Alexandrias_Village_Master.h"
-#include <iostream>
+﻿#include <iostream>
 #include <ctime>
 #include <cstdlib>
 #include <thread>
@@ -43,7 +42,7 @@ private:
 	int seasonIndex = 0;
 	int seasonTimer = 0;
 
-	Building buildingBeingBuilt=NoBuilding;
+	BuildingType buildingBeingBuilt=NoBuilding;
 	ResourceTypes spentResource= NoResource;
 	int amoutSpent = 0;
 
@@ -54,7 +53,7 @@ private:
 		currentSeason = seasons[seasonIndex];
 	}
 
-	void make_round_tick(Villager_work& work, Structures_Manager& structures, Map& map, Resources& resources)
+	void make_round_tick()
 	{
 		work.villagers_action();
 		structures.make_buildings_produce_resources(currentSeason);
@@ -119,7 +118,7 @@ public:
 						}
 						else if (event.key.code == sf::Keyboard::X)
 						{
-							make_round_tick(work, structures, map, resources);
+							make_round_tick();
 						}
 						else if (event.key.code == sf::Keyboard::Space && clock.getElapsedTime() >= cooldown)
 						{

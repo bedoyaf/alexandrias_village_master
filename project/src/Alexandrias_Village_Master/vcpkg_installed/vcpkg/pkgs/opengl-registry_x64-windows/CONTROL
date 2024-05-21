@@ -4,5 +4,5 @@ Port-Version: 1
 Depends: egl-registry
 Architecture: x64-windows
 Multi-Arch: same
-Abi: fd34ebe6d3edc776edeabdc872b7d332b704c0b7515ab7f3a307d2833287d67c
+Abi: 2105b847b0cfd9897c782800ec31946d2a5d041fd8a272349912a5ce7eca8224
 Description: the API and Extension registries for the OpenGL family APIs

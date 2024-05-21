@@ -1,0 +1,9 @@
+Package: sfml
+Version: 2.6.0
+Port-Version: 18
+Depends: freetype, libflac, libogg, libvorbis, openal-soft, opengl, stb, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: a3ce3cf9e9d16aec20efa16f4ee85f0f9b2f6f4938386c0b88d28f24626975aa
+Description: Simple and fast multimedia library
+Status: install ok half-installed

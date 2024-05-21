@@ -1,7 +1,9 @@
-Package: freetype
-Feature: brotli
-Depends: brotli
+Package: opengl
+Version: 2022-12-04
+Port-Version: 3
+Depends: opengl-registry
 Architecture: x64-windows
 Multi-Arch: same
-Description: Support decompression of WOFF2 streams
-Status: install ok half-installed
+Abi: f7f40964e704af339ec284369f4301b26dea0690fba237f41f99603c8548ad92
+Description: Open Graphics Library (OpenGL)[3][4][5] is a cross-language, cross-platform application programming interface (API) for rendering 2D and 3D vector graphics.
+Status: purge ok not-installed

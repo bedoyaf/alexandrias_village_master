@@ -4,5 +4,5 @@ Port-Version: 5
 Depends: vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: ccfb74ef77774d9eaebed78f6f6564c03deef95aa6f3fdcace8dd6ba3f265be5
+Abi: 97d5e719b2a83ad6551494cd5e8636310564e52c1609f71b2b5362410b171262
 Description: a generic-purpose lossless compression algorithm that compresses data using a combination of a modern variant of the LZ77 algorithm, Huffman coding and 2nd order context modeling.

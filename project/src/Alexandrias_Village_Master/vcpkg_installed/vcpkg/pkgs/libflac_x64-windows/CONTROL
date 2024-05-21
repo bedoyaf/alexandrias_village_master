@@ -3,5 +3,5 @@ Version: 1.4.2
 Depends: libogg, vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: c4a8a4b38463f5f89e2cf60dc59c55a9edee5f5d105dfe9d0db02658ace74583
+Abi: 2c683519f1595975999ccfa5361c8b49b24c58c5ea6e92adfe6fadffcd220ee1
 Description: Library for manipulating FLAC files

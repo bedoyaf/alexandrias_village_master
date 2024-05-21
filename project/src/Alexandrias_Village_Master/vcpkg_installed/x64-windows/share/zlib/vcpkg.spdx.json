@@ -3,13 +3,13 @@
   "spdxVersion": "SPDX-2.2",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "documentNamespace": "https://spdx.org/spdxdocs/zlib-x64-windows-1.3-2d814412-41dd-4ce4-942d-d5d0651b1526",
-  "name": "zlib:x64-windows@1.3 3dbb008a7d8166dc691da7602ae99e9b165823ebabbb7f97f414bd057aaef41e",
+  "documentNamespace": "https://spdx.org/spdxdocs/zlib-x64-windows-1.3-7677cf7d-57bd-482f-8e98-1f15b0c21ce0",
+  "name": "zlib:x64-windows@1.3 d258ef9efa54f908f9e52dbc99f3895dc84a914acb455d098f540dd59cc4e881",
   "creationInfo": {
     "creators": [
       "Tool: vcpkg-1c9ec1978a6b0c2b39c9e9554a96e3e275f7556e"
     ],
-    "created": "2024-04-26T11:18:09Z"
+    "created": "2024-04-24T07:56:24Z"
   },
   "relationships": [
     {
@@ -119,7 +119,7 @@
     {
       "name": "zlib:x64-windows",
       "SPDXID": "SPDXRef-binary",
-      "versionInfo": "3dbb008a7d8166dc691da7602ae99e9b165823ebabbb7f97f414bd057aaef41e",
+      "versionInfo": "d258ef9efa54f908f9e52dbc99f3895dc84a914acb455d098f540dd59cc4e881",
       "downloadLocation": "NONE",
       "licenseConcluded": "Zlib",
       "licenseDeclared": "NOASSERTION",
@@ -143,7 +143,7 @@
   ],
   "files": [
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0001-Prevent-invalid-inclusions-when-HAVE_-is-set-to-0.patch",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0001-Prevent-invalid-inclusions-when-HAVE_-is-set-to-0.patch",
       "SPDXID": "SPDXRef-file-0",
       "checksums": [
         {
@@ -155,7 +155,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0002-skip-building-examples.patch",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0002-skip-building-examples.patch",
       "SPDXID": "SPDXRef-file-1",
       "checksums": [
         {
@@ -167,7 +167,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0003-build-static-or-shared-not-both.patch",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0003-build-static-or-shared-not-both.patch",
       "SPDXID": "SPDXRef-file-2",
       "checksums": [
         {
@@ -179,7 +179,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0004-android-and-mingw-fixes.patch",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/0004-android-and-mingw-fixes.patch",
       "SPDXID": "SPDXRef-file-3",
       "checksums": [
         {
@@ -191,7 +191,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/portfile.cmake",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/portfile.cmake",
       "SPDXID": "SPDXRef-file-4",
       "checksums": [
         {
@@ -203,7 +203,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/usage",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/usage",
       "SPDXID": "SPDXRef-file-5",
       "checksums": [
         {
@@ -215,7 +215,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/vcpkg-cmake-wrapper.cmake",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/vcpkg-cmake-wrapper.cmake",
       "SPDXID": "SPDXRef-file-6",
       "checksums": [
         {
@@ -227,7 +227,7 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "fileName": "./C:/Users/filip/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/vcpkg.json",
+      "fileName": "./C:/Users/Uživatel/AppData/Local/vcpkg/registries/git-trees/5ac18c6e6e3e2bf5a9e3d0bc8a845f198e4c4e05/vcpkg.json",
       "SPDXID": "SPDXRef-file-7",
       "checksums": [
         {

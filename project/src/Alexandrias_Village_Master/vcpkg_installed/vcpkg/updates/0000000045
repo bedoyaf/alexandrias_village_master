@@ -1,0 +1,6 @@
+Package: vcpkg-cmake
+Version: 2023-05-04
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 9d9e0bf10da47f8a770c303c2026197136184ca840c0053531c8fe7c2b7a777f
+Status: install ok installed

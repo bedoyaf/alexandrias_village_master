@@ -4,7 +4,7 @@ Port-Version: 3
 Depends: vcpkg-cmake, vcpkg-cmake-config
 Architecture: x64-windows
 Multi-Arch: same
-Abi: 66f6e0d879bf84d1ab4dc127a737c6af566af6856e41b4f1a2a3958306382385
+Abi: 598299e2a8d96ccdc6888b2fe0908ea55778ad72f1e001a698fb5193bd872f0a
 Description: A library to render fonts.
 Default-Features: brotli, bzip2, png, zlib
 

@@ -1,7 +1,6 @@
-Package: freetype
-Feature: png
-Depends: libpng
+Package: vcpkg-cmake
+Version: 2023-05-04
 Architecture: x64-windows
 Multi-Arch: same
-Description: Support PNG compressed OpenType embedded bitmaps.
-Status: install ok installed
+Abi: 2aa393b4a27ae61f62cff1f03614b91ec8ef51978089edf0fe45d34279689e24
+Status: purge ok half-installed
