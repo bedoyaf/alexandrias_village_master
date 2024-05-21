@@ -10,7 +10,7 @@ const int screenHeight = gameHeight+5;
 
 enum Action{ Idle, FindWorkplace,Work, WaitForDeletion};
 enum Job { Unemployed, Miller, Farmer, Miner, Lumberjack };
-enum BuildingType { Mill, Destroy, Select , Farm, Mine, LumberjackBuilding};
+enum BuildingType { Mill, Destroy, Select , Farm, Mine, LumberjackBuilding, NoBuilding};
 enum GameState {Placing, Selecting, None};
 enum TileType {VillagerTile, MillTile, DestroyTile, Grass, Rocks, Tree, MineTile, FarmTile, LumberjackTile};
 enum Season {Spring, Summer, Autumn, Winter};

@@ -43,6 +43,8 @@ private:
 	int seasonIndex = 0;
 	int seasonTimer = 0;
 
+	Building buildingBeingBuilt=NoBuilding;
+
 private:
 	void move_season()
 	{
@@ -50,12 +52,6 @@ private:
 		currentSeason = seasons[seasonIndex];
 	}
 
-/*	void check_if_villagers_found_work()
-	{
-		auto newWorkers = work.villagers_get_any_villagers_that_came_to_work();
-		structures.assign_new_workers_to_buildings(newWorkers);
-
-	}*/
 	void make_round_tick(Villager_work& work, Structures_Manager& structures, Map& map, Resources& resources)
 	{
 		work.villagers_action();
@@ -115,8 +111,6 @@ public:
 					if (state == None)
 					{
 						if (event.key.code == sf::Keyboard::R) {
-							//make_round_tick(work, structures, map, resources);
-							
 							if (resources.get_food() >= villagerPrice) {
 								resources.add_food(-villagerPrice);
 								work.add_villager();
@@ -125,7 +119,6 @@ public:
 						}
 						else if (event.key.code == sf::Keyboard::X)
 						{
-							//work.villagers_action(map,resources);
 							make_round_tick(work, structures, map, resources);
 						}
 						else if (event.key.code == sf::Keyboard::Space && clock.getElapsedTime() >= cooldown)
@@ -135,31 +128,37 @@ public:
 						else if (event.key.code == sf::Keyboard::M && structures.check_if_we_can_afford_building(Mill))
 						{
 							state = Placing;
+							buildingBeingBuilt = Mill;
 							Building_Button_Press(Miller, Mill, MillTile, structures, MillerCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::F && structures.check_if_we_can_afford_building(Farm))
 						{
 							state = Placing;
+							buildingBeingBuilt = Farm;
 							Building_Button_Press(Farmer, Farm, FarmTile, structures, FarmerCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::U && structures.check_if_we_can_afford_building(Mine))
 						{
 							state = Placing;
+							buildingBeingBuilt = Mine;
 							Building_Button_Press(Miner, Mine, MineTile, structures, MinerCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::D)
 						{
 							state = Placing;
+							buildingBeingBuilt = Destroy;
 							Building_Button_Press(Unemployed, Destroy, DestroyTile, structures, UnemployedCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::Z )
 						{
 							state = Placing;
+							buildingBeingBuilt = Select;
 							Building_Button_Press(Unemployed, Select, DestroyTile, structures, UnemployedCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::L && structures.check_if_we_can_afford_building(LumberjackBuilding))
 						{
 							state = Placing;
+							buildingBeingBuilt = LumberjackBuilding;
 							Building_Button_Press(Lumberjack, LumberjackBuilding, LumberjackTile, structures, LumberjackCapacity);
 						}
 					}
@@ -177,27 +176,27 @@ public:
 						else if (event.key.code == sf::Keyboard::Down) {
 							structures.move_planned_structure(1, 0);
 						}
-						else if (event.key.code == sf::Keyboard::M)
+						else if (event.key.code == sf::Keyboard::M && buildingBeingBuilt == Mill)
 						{
 							Building_Button_Press(Miller, Mill, MillTile, structures, MillerCapacity);
 						}
-						else if (event.key.code == sf::Keyboard::F)
+						else if (event.key.code == sf::Keyboard::F && buildingBeingBuilt == Farm)
 						{
 							Building_Button_Press(Farmer, Farm, FarmTile, structures, FarmerCapacity);
 						}
-						else if (event.key.code == sf::Keyboard::U)
+						else if (event.key.code == sf::Keyboard::U && buildingBeingBuilt == Mine)
 						{
 							Building_Button_Press(Miner, Mine, MineTile, structures, MinerCapacity);
 						}
-						else if (event.key.code == sf::Keyboard::D)
+						else if (event.key.code == sf::Keyboard::D && buildingBeingBuilt == Destroy)
 						{
 							Building_Button_Press(Unemployed, Destroy, DestroyTile, structures, UnemployedCapacity);
 						}
-						else if (event.key.code == sf::Keyboard::Z)
+						else if (event.key.code == sf::Keyboard::Z && buildingBeingBuilt == Select)
 						{
 							Building_Button_Press(Unemployed, Select, DestroyTile, structures, UnemployedCapacity);
 						}
-						else if (event.key.code == sf::Keyboard::L)
+						else if (event.key.code == sf::Keyboard::L && buildingBeingBuilt == LumberjackBuilding)
 						{
 							Building_Button_Press(Lumberjack, LumberjackBuilding, LumberjackTile, structures, LumberjackCapacity);
 						}
@@ -207,6 +206,7 @@ public:
 						if (!structures.is_adding_structure())
 						{
 							state = None;
+							buildingBeingBuilt = NoBuilding;
 						}
 					}
 					if (structures.was_building_selected())
@@ -247,7 +247,6 @@ public:
 
 int main()
 {
-//	const sf::Time frameTime = sf::seconds(1.0f / 60.0f);
 	sf::RenderWindow window(sf::VideoMode(800, 400), "Alexandrias Village Master");
 
 	int tileSize = std::min(window.getSize().x / (screenWidth), window.getSize().y / (screenHeight));

@@ -34,7 +34,6 @@ public:
 			}
 		}
 	}
-//	void set_selected_building(Building& building) { current_building=building; } //reference?
 };
 
 

@@ -99,7 +99,7 @@ public:
 	{
 		visualMap[x][y] = type;
 	}
-	void destroy_structure_on_map(int x, int y) //Todo poresit aby mazani davalo puvodni texturu
+	void destroy_structure_on_map(int x, int y) 
 	{
 		visualMap[x][y] = visualMapEmpty[x][y];
 		visualMapStructures[x][y] = visualMapEmpty[x][y];

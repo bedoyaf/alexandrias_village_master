@@ -24,7 +24,6 @@ int generate_random_number_in_interval(int min, int max)
 class Villager
 {
 protected:
-	//std::tuple <int, int> location;
 	int locx, locy;
 	Action action = Idle;
 	int workx, worky;
@@ -32,8 +31,8 @@ protected:
 public:
 	Villager(Map& map) {
 		// Generate random x and y coordinates
-		int randomX = generate_random_number_in_interval(0, gameHeight - 1);  // Adjust the interval as needed
-		int randomY = generate_random_number_in_interval(0, gameWidth - 1);  // Adjust the interval as needed
+		int randomX = generate_random_number_in_interval(0, gameHeight - 1); 
+		int randomY = generate_random_number_in_interval(0, gameWidth - 1);  
 
 		// Set the random location
 		//location = std::make_tuple(randomX, randomY);
@@ -52,7 +51,6 @@ public:
 			if (xy == 0)
 			{
 				int add = generate_random_number_in_interval(-1, 1);
-				//	std::tuple<int, int> newloc = std::make_tuple(locx + add, locy);
 				newlocx = locx + add;
 				newlocy = locy;
 				if (newlocx >= 0 && (newlocx) < gameHeight)
@@ -60,7 +58,6 @@ public:
 					map.rewrite_RemoveChar(locx, locy);
 					map.rewrite_AddChar(newlocx, newlocy, VillagerTile);
 
-					//location = newloc;
 					locx = newlocx;
 					locy = newlocy;
 				}
@@ -70,7 +67,6 @@ public:
 				int add = generate_random_number_in_interval(-1, 1);
 				newlocx = locx;
 				newlocy = locy + add;
-				//	std::tuple<int, int> newloc = std::make_tuple(get<0>(location), get<1>(location) + add);
 				if (newlocy >= 0 && newlocy < gameWidth)
 				{
 					map.rewrite_RemoveChar(locx, locy);
@@ -186,19 +182,7 @@ public:
 			indexes_to_erase.clear();
 		}
 	}
-/*	std::vector<Villager> villagers_get_any_villagers_that_came_to_work()
-	{
-		std::vector<Villager> workers;
-		for (auto it = villagers.begin();it != villagers.end();++it)
-		{
 
-			if (it->get_action() == Work)
-			{
-				workers.push_back(*it);
-			}
-		}
-		return workers;
-	}*/
 	bool Are_Villagers_FindingWorkPlace()
 	{
 		for (auto it = villagers.begin();it != villagers.end();++it)
@@ -219,6 +203,7 @@ public:
 	{
 		return villagers;
 	}
+
 	void set_villagers(std::vector<Villager> _villagers)
 	{
 		villagers = _villagers;
@@ -258,6 +243,4 @@ public:
 		return num;
 	}
 };
-
-
 #endif

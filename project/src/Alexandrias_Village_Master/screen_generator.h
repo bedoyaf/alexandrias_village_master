@@ -277,9 +277,6 @@ public:
 		WheatText.setString("Wheat: "+std::to_string(resources.get_wheat()));
 		StoneText.setString("Stone: " + std::to_string(resources.get_stone()));
 		WoodText.setString("Wood: " + std::to_string(resources.get_wood()));
-	//	FoodText.setPosition(screenWidth * tileSize * 0.05, screenHeight * tileSize * 0.85);
-		//FoodText.setFont(font);
-		// 
 		//building info
 		if (structures.was_building_selected())
 		{
@@ -291,8 +288,7 @@ public:
 			SelectedBuilding.setString("B: None");
 			SelectedBuilding_number_of_workers.setString("0 / 0");
 		}
-	//	SelectedBuilding.setPosition(screenWidth * tileSize * 0.05, screenHeight * tileSize * 0.85);
-		//SelectedBuilding.setFont(font);
+
 	 	window.draw(FoodText);
 		window.draw(WheatText);
 		window.draw(StoneText);

@@ -14,7 +14,6 @@ struct Building
 	int maxcapacity = capacity;
 	int capacity = 5;
 	int working = 0;
-	//std::vector<std::shared_ptr<Villager>> workers;
 	BuildingType type;
 	int x;
 	int y;
@@ -200,7 +199,7 @@ public:
 		}
 	}
 	bool is_adding_structure() { return adding_structure; }
-	void stop_adding_structure()//Todo mozna neco chybi
+	void stop_adding_structure()
 	{
 		adding_structure = false;
 		map.rewrite_RemoveChar(locx, locy);
@@ -284,7 +283,6 @@ public:
 	{
 		if (!adding_structure)
 		{
-			//selectedBuilding = null;
 			if (type != Select)
 			{
 				currentJob = job;
@@ -293,11 +291,9 @@ public:
 			currentTile = symbol;
 			adding_structure = true;
 			currentcapacity = capacity;
-			//locx = generate_random_number_in_interval(0, gameHeight - 1);
-			//locy = generate_random_number_in_interval(0, gameWidth - 1);
 			locx = gameHeight / 2;
 			locy = gameWidth / 2;
-			map.add_planned_structure_to_map(locx,locy,currentTile); //predelat aby to bralo podle tlacitka
+			map.add_planned_structure_to_map(locx,locy,currentTile);
 		}
 		else
 		{
@@ -360,7 +356,6 @@ public:
 
 	int add_check_if_villagers_can_work(std::vector<Building>::iterator it,Job& newjob, int aviableJobs, int workx, int worky)
 	{
-		//std::cout << "hleda se prace" << aviableJobs<<std::endl;
 		int givenjobs = 0;
 		std::vector<Villager> villagers = work.get_villagers();
 		for (int i = 0;i < villagers.size(); ++i)
@@ -382,28 +377,5 @@ public:
 		work.set_villagers(villagers);
 		return givenjobs;
 	}
-	/*std::vector<Building>::iterator find_if_there_is_building_return_iterator(int x, int y)
-	{
-		for (auto it = buildings.begin();it != buildings.end();++it)
-		{
-			if (it->x == x && it->y == y)
-			{
-				return it;
-			}
-		}
-		return buildings.end();
-	}
-	void assign_new_workers_to_buildings(std::vector<Villager> newWorkers)
-	{
-		for (auto it = newWorkers.begin(); it != newWorkers.end(); ++it)
-		{
-			std::tuple<int,int> workersLocation = it->get_loc();
-			auto buildingIterator = find_if_there_is_building_return_iterator(std::get<0>(workersLocation), std::get<1>(workersLocation));
-			if (buildingIterator != buildings.end())
-			{
-				buildingIterator->working++;
-			}
-		}
-	}*/
 };
 #endif
