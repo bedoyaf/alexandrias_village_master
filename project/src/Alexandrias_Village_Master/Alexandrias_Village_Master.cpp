@@ -1,4 +1,4 @@
-﻿#include <iostream>
+#include <iostream>
 #include <ctime>
 #include <cstdlib>
 #include <thread>
@@ -6,7 +6,6 @@
 #include "map_generator.h"
 #include "constants.h";
 #include "villagers.h";
-#include <conio.h>
 #include <chrono>
 #include <time.h>
 #include <SFML/Graphics.hpp>
