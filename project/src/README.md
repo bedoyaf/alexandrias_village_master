@@ -53,8 +53,8 @@ Lumbermill: Wood
 What each building costs:
 Mill: 20 stone
 Farm: 10 Wood
-Mine: 10 Wood?
-Lumbermill = 10 stone?
+Mine: 10 Wood
+Lumbermill = 10 stone
 
 and of course to spawn a villager you need 5 food, and to keep him alive 1 food each round
 
