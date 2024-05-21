@@ -42,18 +42,18 @@ Before you begin, ensure you have met the following requirements:
 ### Getting Started
 To get a local copy up and running, follow these steps.
 
-####Clone the repository
+#### Clone the repository
  ```sh
 git clone https://gitlab.mff.cuni.cz/teaching/nprg041/2023-24/skoda/bedoyaf.git
  ```
-####Create and Navigate to the Build Directory
+#### Create and Navigate to the Build Directory
  ```sh
 mkdir build
  ```
   ```sh
 cd build
  ```
-####Generate the Build Files
+#### Generate the Build Files
  ```sh
 cmake ..
  ```
