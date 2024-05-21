@@ -1,4 +1,4 @@
-﻿# CMakeList.txt: Projekt CMake pro Alexandrias_Village_Master, sem přidejte logiku zdrojového
+# CMakeList.txt: Projekt CMake pro Alexandrias_Village_Master, sem přidejte logiku zdrojového
 # kódu a definic specifickou pro projekt.
 #
 cmake_minimum_required (VERSION 3.8)
@@ -20,7 +20,6 @@ set(CMAKE_CXX_STANDARD 20)
 # Add executable
 set(
     "Alexandrias_Village_Master.cpp"
-    "map_generator.cpp"
     "constants.h"
     "villagers.h"
     "map_generator.h"
@@ -33,7 +32,6 @@ set(
 add_executable(Alexandrias_Village_Master
 
 "Alexandrias_Village_Master.cpp"
-    "map_generator.cpp"
     "constants.h"
     "villagers.h"
     "map_generator.h"
