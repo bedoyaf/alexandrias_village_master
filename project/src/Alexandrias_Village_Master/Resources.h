@@ -8,10 +8,10 @@
 
 class Resources {
 private:
-	int wheat = 20;
+	int wheat = 80;
 	int food=200;
-	int stone = 20;
-	int wood = 20;
+	int stone = 80;
+	int wood = 80;
 public:
 	Resources() = default;
 	int get_food() { return food; }

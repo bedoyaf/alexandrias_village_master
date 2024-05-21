@@ -15,6 +15,7 @@ enum GameState {Placing, Selecting, None};
 enum TileType {VillagerTile, MillTile, DestroyTile, Grass, Rocks, Tree, MineTile, FarmTile, LumberjackTile};
 enum Season {Spring, Summer, Autumn, Winter};
 
+enum ResourceTypes{NoResource, WoodR, WheatR, StoneR, FoodR};
 const Season seasons[4] = { Spring, Summer, Autumn, Winter };
 const int seasonInterval = 15;
 

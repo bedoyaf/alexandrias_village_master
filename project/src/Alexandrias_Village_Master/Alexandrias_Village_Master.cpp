@@ -44,6 +44,8 @@ private:
 	int seasonTimer = 0;
 
 	Building buildingBeingBuilt=NoBuilding;
+	ResourceTypes spentResource= NoResource;
+	int amoutSpent = 0;
 
 private:
 	void move_season()
@@ -56,8 +58,6 @@ private:
 	{
 		work.villagers_action();
 		structures.make_buildings_produce_resources(currentSeason);
-		//check_if_villagers_found_work();
-
 
 		seasonTimer++;
 		if (seasonInterval <= seasonTimer)
@@ -129,18 +129,24 @@ public:
 						{
 							state = Placing;
 							buildingBeingBuilt = Mill;
+							spentResource = StoneR;
+							amoutSpent = 20;
 							Building_Button_Press(Miller, Mill, MillTile, structures, MillerCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::F && structures.check_if_we_can_afford_building(Farm))
 						{
 							state = Placing;
 							buildingBeingBuilt = Farm;
+							spentResource = WoodR;
+							amoutSpent = 10;
 							Building_Button_Press(Farmer, Farm, FarmTile, structures, FarmerCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::U && structures.check_if_we_can_afford_building(Mine))
 						{
 							state = Placing;
 							buildingBeingBuilt = Mine;
+							spentResource = WoodR;
+							amoutSpent = 10;
 							Building_Button_Press(Miner, Mine, MineTile, structures, MinerCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::D)
@@ -159,6 +165,8 @@ public:
 						{
 							state = Placing;
 							buildingBeingBuilt = LumberjackBuilding;
+							spentResource = StoneR;
+							amoutSpent = 10;
 							Building_Button_Press(Lumberjack, LumberjackBuilding, LumberjackTile, structures, LumberjackCapacity);
 						}
 					}
@@ -201,12 +209,22 @@ public:
 							Building_Button_Press(Lumberjack, LumberjackBuilding, LumberjackTile, structures, LumberjackCapacity);
 						}
 						else if (event.key.code == sf::Keyboard::Escape) {
+							if (spentResource == StoneR)
+							{
+								resources.add_stone(amoutSpent);
+							}
+							else if (spentResource == WoodR)
+							{
+								resources.add_wood(amoutSpent);
+							}
 							structures.stop_adding_structure();
 						}
 						if (!structures.is_adding_structure())
 						{
 							state = None;
 							buildingBeingBuilt = NoBuilding;
+							spentResource = NoResource;
+							amoutSpent = 0;
 						}
 					}
 					if (structures.was_building_selected())
@@ -231,7 +249,7 @@ public:
 			}
 
 			if (elapsed >= interval) {
-				work.villagers_action();
+				make_round_tick();
 				lastExecutionTime = currentTime;
 			}
 
