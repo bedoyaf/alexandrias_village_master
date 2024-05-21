@@ -41,6 +41,7 @@ cmake --build .\out\build\
 Placing/selecting buildings is done by the arrow keys and then pressing again the corresping key
 ```
 # How to play the game
+```sh
 You need to gather resources to keep your village alive
 Spawn villagers to work in your buildings, they consume food each round.
 To make food you need to get wheat and get it processed in the mill.
@@ -58,5 +59,5 @@ Lumbermill = 10 stone
 
 and of course to spawn a villager you need 5 food, and to keep him alive 1 food each round
 
-
+```
 
