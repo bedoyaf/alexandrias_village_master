@@ -1,33 +1,67 @@
 # Alexandria's Village Master
 A console-based C++ game where players manage a village.
-## Prerequisites
+## Windows
+### Prerequisites
 Before you begin, ensure you have met the following requirements:
 - **CMake**: Download and install [CMake](https://cmake.org/download/).
 - **Visual Studio**: Download and install [Visual Studio](https://visualstudio.microsoft.com/).
 - **Visual Stuido vcpkg addon**: Download and install vcpkg for Visual Studio
 **Note:** This game is designed to work only on Windows.
-## Getting Started
+### Getting Started
 To get a local copy up and running, follow these simple example steps.
-### Clone the repository
+#### Clone the repository
 ```sh
 git clone https://gitlab.mff.cuni.cz/teaching/nprg041/2023-24/skoda/bedoyaf.git
 ```
-# Open the bedoyaf\project\src\Alexandrias_Village_Master directory as a project in Visual Studio
-# Run the command in Visual Studio Terminal to install SFML.
+##### Open the bedoyaf\project\src\Alexandrias_Village_Master directory as a project in Visual Studio
+##### Run the command in Visual Studio Terminal to install SFML.
 ```sh
 vcpkg install
 ```
-# Build the project using these commands in the terminal
+##### Build the project using these commands in the terminal
+```sh
+cmake -S . -B .\out\build\
+```
+```sh
+cmake --build .\out\build\
+```
+##### Then you should comfortably run the .exe 
 ```sh
 cmake -S . -B .\out\build\
 cmake --build .\out\build\
 ```
-# Then you should comfortably run the .exe 
-```sh
-cmake -S . -B .\out\build\
-cmake --build .\out\build\
-```
-# Controls
+
+## Linux
+### Prerequisites
+Before you begin, ensure you have met the following requirements:
+- **CMake**: Ensure CMake is installed.
+- **SFML**: Install SFML using the following command:
+  ```sh
+  sudo dnf install SFML
+  ```
+### Getting Started
+To get a local copy up and running, follow these steps.
+
+####Clone the repository
+ ```sh
+git clone https://gitlab.mff.cuni.cz/teaching/nprg041/2023-24/skoda/bedoyaf.git
+ ```
+####Create and Navigate to the Build Directory
+ ```sh
+mkdir build
+ ```
+  ```sh
+cd build
+ ```
+####Generate the Build Files
+ ```sh
+cmake ..
+ ```
+#### Build the Project
+ ```sh
+make
+ ```
+## Controls
 ```sh
 'R' key spawns villagers, they appear as R on the map
 'X' Makes the game go for one turn.
@@ -40,7 +74,7 @@ cmake --build .\out\build\
 'Z' allows to select a building to see workers
 Placing/selecting buildings is done by the arrow keys and then pressing again the corresping key
 ```
-# How to play the game
+## How to play the game
 ```sh
 You need to gather resources to keep your village alive
 Spawn villagers to work in your buildings, they consume food each round.
