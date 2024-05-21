@@ -1,6 +1,0 @@
-Package: vcpkg-cmake
-Version: 2023-05-04
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 2aa393b4a27ae61f62cff1f03614b91ec8ef51978089edf0fe45d34279689e24
-Status: purge ok not-installed

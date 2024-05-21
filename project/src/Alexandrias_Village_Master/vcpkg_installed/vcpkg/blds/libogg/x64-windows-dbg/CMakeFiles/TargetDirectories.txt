@@ -1,8 +1,0 @@
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/ogg.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/package.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/package_source.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/edit_cache.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/rebuild_cache.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/list_install_components.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/install.dir
-E:/Matfyz repozitáře/bedoyaf/project/secret3rdfolder/Alexandrias_Village_Master/vcpkg_installed/vcpkg/blds/libogg/x64-windows-dbg/CMakeFiles/install/local.dir

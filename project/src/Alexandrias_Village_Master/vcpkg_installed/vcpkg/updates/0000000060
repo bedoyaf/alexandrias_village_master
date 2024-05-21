@@ -1,8 +1,0 @@
-Package: libflac
-Version: 1.4.2
-Depends: libogg, vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 2c683519f1595975999ccfa5361c8b49b24c58c5ea6e92adfe6fadffcd220ee1
-Description: Library for manipulating FLAC files
-Status: install ok half-installed
