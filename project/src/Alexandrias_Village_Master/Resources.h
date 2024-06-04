@@ -30,7 +30,7 @@ public:
 			if (wheat >= 5)
 			{
 				wheat -= 5;
-				food++;
+				food+=10;
 			}
 		}
 	}
