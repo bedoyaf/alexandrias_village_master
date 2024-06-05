@@ -12,7 +12,7 @@ enum Action{ Idle, FindWorkplace,Work, WaitForDeletion};
 enum Job { Unemployed, Miller, Farmer, Miner, Lumberjack };
 enum BuildingType { Mill, Destroy, Select , Farm, Mine, LumberjackBuilding, NoBuilding};
 enum GameState {Placing, Selecting, None};
-enum TileType {VillagerTile, MillTile, DestroyTile, Grass, Rocks, Tree, MineTile, FarmTile, LumberjackTile};
+enum TileType {VillagerTile, MillTile, DestroyTile, Grass, Rocks, Tree, MineTile, FarmTile, LumberjackTile, Empty};
 enum Season {Spring, Summer, Autumn, Winter};
 
 enum ResourceTypes{NoResource, WoodR, WheatR, StoneR, FoodR};
@@ -34,5 +34,9 @@ const int MinePrice = 10;
 const int villagerPrice = 5;
 
 const int villagerHunger = 1;
+
+
+
+
 
 #endif

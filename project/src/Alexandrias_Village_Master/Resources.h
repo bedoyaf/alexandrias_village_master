@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <sstream>
-#include "constants.h";
+#include "constants.h"
 
 class Resources {
 private:
@@ -14,13 +14,13 @@ private:
 	int wood = 80;
 public:
 	Resources() = default;
-	int get_food() { return food; }
+	const int get_food() { return food; }
 	void add_food(int add) { food += add; }
-	int get_wheat() { return wheat; }
+	const int get_wheat() { return wheat; }
 	void add_wheat(int add) { wheat += add; }
-	int get_wood() { return wood; }
+	const int get_wood() { return wood; }
 	void add_wood(int add) { wood += add; }
-	int get_stone() { return stone; }
+	const int get_stone() { return stone; }
 	void add_stone(int add) { stone += add; }
 
 	void make_bread(int add)
