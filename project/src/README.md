@@ -25,10 +25,10 @@ cmake -S . -B .\out\build\
 ```sh
 cmake --build .\out\build\
 ```
-##### Then you should comfortably run the .exe 
+##### You can build specificaly Release
 ```sh
-cmake -S . -B .\out\build\
-cmake --build .\out\build\
+cmake -S . -B .\out\build\Release -DCMAKE_BUILD_TYPE=Release
+cmake --build .\out\build\Debug --config Debug
 ```
 
 ## Linux
