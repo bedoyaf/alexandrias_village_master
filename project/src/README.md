@@ -18,17 +18,19 @@ git clone https://gitlab.mff.cuni.cz/teaching/nprg041/2023-24/skoda/bedoyaf.git
 ```sh
 vcpkg install
 ```
-##### Build the project using these commands in the terminal
+##### Build the project using these commands in the terminal, either Debug
 ```sh
-cmake -S . -B .\out\build\
+cmake -S . -B .\out\build -DCMAKE_BUILD_TYPE=Debug
 ```
 ```sh
-cmake --build .\out\build\
+cmake --build .\out\build --config Debug
 ```
-##### You can build specificaly Release
+##### Or you can build Release
 ```sh
-cmake -S . -B .\out\build\Release -DCMAKE_BUILD_TYPE=Release
-cmake --build .\out\build\Debug --config Debug
+cmake -S . -B .\out\build -DCMAKE_BUILD_TYPE=Release
+```
+```sh
+cmake --build .\out\build\Release --config Release
 ```
 
 ## Linux
