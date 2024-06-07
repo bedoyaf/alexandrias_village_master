@@ -32,6 +32,7 @@ set(
     "screen_generator.h"
     "structure_manager.h"
     "resources.h"
+    "resources.cpp"
     # Add more source files if needed
 )
 
@@ -44,8 +45,9 @@ add_executable(Alexandrias_Village_Master
     "screen_generator.h"
     "structure_manager.h"
     "resources.h"
+    "resources.cpp"
 
- "gamecore.h" "gamecore.cpp" "structure_manager.cpp" "villager.cpp" "map_generator.cpp" "screen_generator.cpp")
+ "gamecore.h" "gamecore.cpp" "structure_manager.cpp" "villager.cpp" "map_generator.cpp" "screen_generator.cpp" "resources.cpp")
 
 target_link_libraries(Alexandrias_Village_Master PRIVATE sfml-graphics sfml-window sfml-system)
 if(WIN32)
