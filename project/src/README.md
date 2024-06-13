@@ -96,4 +96,14 @@ Lumbermill: 10 stone
 and of course to spawn a villager you need 5 food, and to keep him alive 1 food each round
 
 ```
+## About the code 
 
+### Files
+- **alexandrias_village_master.cpp**: just setups the game and runs it
+- **gamecore.h**: runs the game loop and stores the rest
+- **map_generator.h**: generates the game map, using perlin noise implementation I copied elsewhere, stores the game map
+- **resource.h**: just stores and manages resources 
+- **screen_generator.h**: at the end of the game loop it just draws the tiles
+- **structure_manager.h**: manages the creation, deletion and other managements of buildings, also generates resources from those buildings by calling resource.h
+- **villagers.h**: mainly manages villagers that are not yet working or are just on their way to work
+And ofcourse each .h file has its .cpp implementation
