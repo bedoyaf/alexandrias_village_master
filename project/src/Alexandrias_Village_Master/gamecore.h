@@ -28,7 +28,7 @@ private:
 
     sf::View view;
 
-    const std::chrono::seconds interval = std::chrono::seconds(3);
+    const std::chrono::seconds interval = std::chrono::seconds(1);
     bool paused = true;
     std::chrono::high_resolution_clock::time_point lastExecutionTime = std::chrono::high_resolution_clock::now();
     std::chrono::high_resolution_clock::time_point currentTime = std::chrono::high_resolution_clock::now();
