@@ -30,7 +30,7 @@ cmake --build .\out\build --config Debug
 cmake -S . -B .\out\build -DCMAKE_BUILD_TYPE=Release
 ```
 ```sh
-cmake --build .\out\build\Release --config Release
+cmake --build .\out\build --config Release
 ```
 
 ## Linux
