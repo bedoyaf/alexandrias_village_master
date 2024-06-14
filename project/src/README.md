@@ -67,7 +67,7 @@ make
 ```sh
 'R' key spawns villagers, they appear as R on the map
 'X' Makes the game go for one turn.
-'SPACE' key unpauses the game so every 3 second a turn passes.
+'SPACE' key unpauses the game so every second a turn passes.
 'M' Builds Mills
 'F' farmland
 'U' mine
