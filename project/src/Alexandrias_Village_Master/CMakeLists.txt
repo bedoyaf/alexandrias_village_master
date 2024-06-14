@@ -19,7 +19,7 @@ set(CMAKE_CXX_STANDARD 20)
 
 # Add executable
 set(
-    "Alexandrias_Village_Master.cpp"
+    "alexandrias_Village_Master.cpp.cpp"
     "gamecore.cpp"
     "gamecore.h"
     "screen_generator.cpp"
@@ -38,7 +38,7 @@ set(
 
 add_executable(Alexandrias_Village_Master
 
-"Alexandrias_Village_Master.cpp"
+"alexandrias_village_master.cpp"
     "constants.h"
     "villagers.h"
     "map_generator.h"
