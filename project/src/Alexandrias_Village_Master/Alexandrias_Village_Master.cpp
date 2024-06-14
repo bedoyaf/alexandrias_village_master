@@ -10,7 +10,7 @@
 
 #include "gamecore.h"
 
-int main()
+int main() //just setups and runs the game
 {
 	sf::RenderWindow window(sf::VideoMode(800, 400), "Alexandrias Village Master");
 

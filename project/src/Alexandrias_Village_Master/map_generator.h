@@ -12,10 +12,8 @@ private:
     std::vector<std::vector<TileType>> visualMap;
     std::vector<std::vector<TileType>> visualMapEmpty;
     std::vector<std::vector<TileType>> visualMapStructures;
-
-
-
 private:
+    //perlin noise functions
     static std::vector<std::vector<TileType>> generateTerrain(int width, int height);
     static int p[512];
     static double interpolate(double a, double b, double t);
@@ -26,8 +24,9 @@ private:
 public:
     Map();
 
-    void generateMap();
+    void generateMap();//initial generation
 
+    //helper function 
     void add_structure_to_map(int x, int y, TileType type);
     void add_planned_structure_to_map(int x, int y, TileType type);
     void destroy_structure_on_map(int x, int y);

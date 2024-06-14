@@ -2,7 +2,7 @@
 #include <random>
 
 #ifndef Const
-#define Const
+#define Const  //just stored values so I can easily modigy them in one place
 const int gameWidth = 60;
 const int gameHeight = 30;
 const int screenWidth = gameWidth+5;

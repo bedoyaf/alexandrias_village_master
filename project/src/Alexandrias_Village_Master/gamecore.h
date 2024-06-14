@@ -47,14 +47,14 @@ private:
 
 private:
     void move_season();
-    void make_round_tick();
-    void Hunger();
+    void make_round_tick(); //makes everithing produce resources and check hunger
+    void Hunger(); //checks if any villagers have to die
     void Building_Button_Press(Job job, BuildingType type, TileType Tile, Structures_Manager& structures, int capacity);
 
 public:
     AlexandriasVillageMaster(float tileSize, sf::RenderWindow& window_, sf::View& view_);
 
-    void run_game();
+    void run_game(); //game loop
 };
 
 #endif
